@@ -1,24 +1,29 @@
 ---
-import { brand } from "../config/brand";
-import FinalFrontierLayout from "../layouts/FinalFrontierLayout.astro";
+import WireLayout from "../layouts/WireLayout.astro";
 ---
-<FinalFrontierLayout title="About Mythadis — AI Video Production Studio">
-  <section class="route-heading">
-    <span class="hero-kicker">{brand.descriptor}</span>
-    <h1>IMAGINATION<br /><em>WITHOUT LIMITS.</em></h1>
-    <p>Mythadis Limited is an Irish AI technology and creative production company exploring original storytelling through AI-assisted filmmaking. Our projects combine human ideas, artwork and creative direction with emerging video-generation tools.</p>
+<WireLayout title="About Mythadis Labs" description="Mythadis Labs is building Home Defense Force, Ground Control, and The Wire: security software and clear, evidence-led cyber incident reporting." canonicalPath="/about/">
+  <section class="labs-about__hero" aria-labelledby="about-title">
+    <p class="wire-eyebrow">MYTHADIS LABS // ABOUT THE COMPANY</p>
+    <h1 class="poster-heading" id="about-title">BUILD TO <span>DEFEND.</span></h1>
+    <p>SECURITY 1st CODING. HUMAN-DIRECTED AI. EVIDENCE BEFORE ASSUMPTION.</p>
   </section>
-  <section class="editorial-band">
-    <div class="editorial-copy">
-      <h2>AI VIDEO. HUMAN IMAGINATION.</h2>
-      <p>We explore original short films, unusual worlds and animated stories. Human ideas and creative direction guide the work, from the first storyboard to the finished screen.</p>
-      <h2>ORIGINAL WORK</h2>
-      <p>Our focus is our own films and stories. The Internet Said What? is a possible future series, not the studio’s umbrella identity.</p>
+  <section class="labs-about__lead">
+    <div>
+      <p class="wire-eyebrow">OUR MISSION</p>
+      <h2 class="poster-heading">QUIETER SECURITY. <span>BETTER INFORMATION.</span></h2>
     </div>
-    <aside class="broadcast-panel">
-      <h2>FROM STORYBOARD<br />TO SCREEN.</h2>
-      <p>Finished films will be shared on YouTube, with their own permanent home on Mythadis.com for the story and creator credit.</p>
-      <a class="primary-cta" href="/watch/">EXPLORE PRODUCTIONS →</a>
-    </aside>
+    <div>
+      <p>Mythadis Labs is an AI and security-software initiative within Mythadis Limited, an Irish technology company. We are developing systems intended to make defensive cybersecurity more understandable and less disruptive.</p>
+      <p>Our software remains in development. We do not present prototypes as proven protection or claim that a product would have prevented a public incident without testing.</p>
+    </div>
   </section>
-</FinalFrontierLayout>
+  <section class="labs-about__cards" aria-label="Our work">
+    <article><span class="wire-eyebrow">01 / HOME DEFENCE</span><h2>HOME DEFENSE FORCE</h2><p>Home-network device awareness, behavioural learning and cautious protective responses.</p><a class="wire-btn" href="/labs/hdf/">EXPLORE HDF ↗</a></article>
+    <article><span class="wire-eyebrow">02 / RELEASE SECURITY</span><h2>GROUND CONTROL</h2><p>Private testing, signing and staged delivery of software and detection-content updates. Devices request updates; there is no remote command channel into homes.</p><a class="wire-btn" href="/labs/ground-control/">EXPLORE GROUND CONTROL ↗</a></article>
+    <article><span class="wire-eyebrow">03 / PUBLIC RESEARCH</span><h2>THE WIRE</h2><p>Source-linked cyber incident summaries, conditional AI mitigation ideas and practical household impact notes.</p><a class="wire-btn" href="/wire/">OPEN THE WIRE ↗</a></article>
+  </section>
+  <section class="labs-about__foot">
+    <div><p class="wire-eyebrow">OUR APPROACH</p><h2>TEST THE THREAT.<br />CHECK THE CLAIM.</h2><p>We distinguish verified evidence from hypotheses. Real-world incidents can inform private defensive research, but a news report is not a proven vulnerability.</p></div>
+    <div><p class="wire-eyebrow">CREATIVE WORK</p><h2>ORIGINAL VIDEO</h2><p>Mythadis also explores AI-assisted filmmaking. Earlier creative work has its own archive, separate from security reporting.</p><a href="/watch/">EXPLORE CREATIVE ARCHIVE ↗</a><p><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS ↗</a></p></div>
+  </section>
+</WireLayout>

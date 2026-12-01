@@ -9,7 +9,8 @@
 .wire-hero{display:grid;grid-template-columns:52% 48%;min-height:475px;border-bottom:5px solid var(--ink)}
 .wire-hero__copy{padding:64px 32px 55px 45px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .wire-hero__title{font-size:clamp(86px,9vw,152px);line-height:.83;margin:0 0 26px;letter-spacing:-.06em;white-space:nowrap}
-.wire-hero__title span{color:var(--red)}
+/* Keep a deliberate word gap despite the condensed italic headline. */
+.wire-hero__title span{display:inline-block;margin-left:.15em;color:var(--red)}
 .wire-hero__intro{font:italic 900 clamp(24px,2.4vw,36px)/1.08 Impact,"Arial Black",sans-serif;max-width:660px;margin:0 0 16px}
 .wire-hero__intro strong{color:var(--red)}
 .wire-hero__desc{max-width:615px;font-size:clamp(17px,1.35vw,23px);font-weight:700;line-height:1.26;margin:0 0 25px}

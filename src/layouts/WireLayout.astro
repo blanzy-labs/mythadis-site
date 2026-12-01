@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogType?: "website" | "article";
+}
+const { title, description, canonicalPath, ogType = "website" } = Astro.props;
+const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F3E5BD" />
+  <title>{title} | MYTHADIS LABS</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title + " | MYTHADIS LABS"} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="stylesheet" href="/labs/labs.css" />
+  <link rel="stylesheet" href="/wire/wire.css" />
+</head>
+<body>
+  <div class="site wire-site">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Mythadis Labs homepage">MYTHADIS LABS</a>
+      <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">HOME</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/wire/" aria-current="page">THE WIRE</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/#about">ABOUT</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <span>© MYTHADIS LABS · THE WIRE · SECURITY 1st CODING</span>
+      <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+    </footer>
+  </div>
+</body>
+</html>

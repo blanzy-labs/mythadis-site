@@ -22,6 +22,9 @@
 .wire-hero__display:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(45deg,transparent 0 12px,#2d130b 13px 14px)}
 .wire-hero__label,.wire-hero__sub{font:900 12px/1.4 "Courier New",monospace;letter-spacing:.09em;z-index:1;text-align:center}
 .wire-hero__label{margin-bottom:20px}
+.wire-hero__watch{display:block;width:100%;max-width:470px;position:relative;text-decoration:none}
+.wire-hero__watch:hover .wire-tv__strap,.wire-card__image[target="_blank"]:hover .wire-tv__strap{background:var(--red)}
+.wire-hero__watch:focus-visible,.wire-card__image:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wire-hero__sub{margin-top:19px}
 .wire-hero__sub span{color:var(--red)}
 /* CRT thumbnail inspired by the uploaded vintage TV monitor.
@@ -138,7 +141,7 @@
   .wire-hero__copy{padding:40px 24px}
   .wire-hero__title{font-size:clamp(70px,16vw,115px)}
   .wire-hero__display{border-left:0;border-top:5px solid var(--ink);padding:23px}
-  .wire-hero__display .wire-tv{max-width:400px}
+  .wire-hero__display .wire-tv,.wire-hero__watch{max-width:400px}
   .wire-ticker{justify-content:flex-start;padding:12px 17px}
   .wire-reports{padding:30px 18px}
   .wire-card-grid{grid-template-columns:1fr}

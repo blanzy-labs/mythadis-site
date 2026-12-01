@@ -11,6 +11,9 @@ export interface WireIncident {
   category: string;
   status: string;
   statusKind: "confirmed" | "investigating" | "reported";
+  // Mythadis publication timestamps; independent of incident/disclosure dates.
+  publishedAt: string;
+  editorialUpdatedAt?: string;
   reportedAt: string;
   reportedLabel: string;
   updatedLabel: string;
@@ -37,6 +40,8 @@ export const wireIncidents: WireIncident[] = [
     category: "Unauthorised account and application-system access",
     status: "Confirmed activity",
     statusKind: "confirmed",
+    publishedAt: "2026-12-01",
+    editorialUpdatedAt: "2026-12-01",
     reportedAt: "2026-11-27",
     reportedLabel: "27 November 2026",
     updatedLabel: "29 November 2026",
@@ -67,6 +72,8 @@ export const wireIncidents: WireIncident[] = [
     category: "Third-party system compromise under investigation",
     status: "Under investigation",
     statusKind: "investigating",
+    publishedAt: "2026-12-01",
+    editorialUpdatedAt: "2026-12-01",
     reportedAt: "2026-11-26",
     reportedLabel: "26 November 2026",
     updatedLabel: "26 November 2026",
@@ -96,6 +103,8 @@ export const wireIncidents: WireIncident[] = [
     category: "Cloud-managed router and KVM compromise",
     status: "Confirmed activity",
     statusKind: "confirmed",
+    publishedAt: "2026-12-01",
+    editorialUpdatedAt: "2026-12-01",
     reportedAt: "2026-11-20",
     reportedLabel: "20 November 2026",
     updatedLabel: "26 November 2026",

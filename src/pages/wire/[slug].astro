@@ -1,0 +1,74 @@
+---
+import WireLayout from "../../layouts/WireLayout.astro";
+import WireTV from "../../components/wire/WireTV.astro";
+import { wireIncidents, type WireIncident } from "../../data/wire";
+
+export function getStaticPaths() {
+  return wireIncidents.map(incident => ({
+    params: { slug: incident.slug },
+    props: { incident },
+  }));
+}
+interface Props { incident: WireIncident; }
+const { incident } = Astro.props;
+---
+<WireLayout title={incident.title} description={incident.summary} canonicalPath={'/wire/' + incident.slug + '/'} ogType="article">
+  <article class="wire-detail">
+    <div class="wire-detail__topbar">
+      <a href="/wire/" class="wire-back">← ALL INCIDENT FILES</a>
+      <span class="wire-file-id">WIRE FILE / {incident.number}</span>
+    </div>
+    <div class="wire-detail__hero">
+      <div class="wire-detail__heading">
+        <p class="wire-eyebrow">MYTHADIS LABS // CYBER INCIDENT BRIEFING</p>
+        <span class:list={["wire-status", "wire-status--" + incident.statusKind]}>{incident.status}</span>
+        <h1 class="poster-heading">{incident.title}</h1>
+        <p class="wire-detail__lede">{incident.summary}</p>
+        <dl class="wire-facts">
+          <div><dt>SUBJECT</dt><dd>{incident.subject}</dd></div>
+          <div><dt>REGION / INDUSTRY</dt><dd>{incident.region} · {incident.sector}</dd></div>
+          <div><dt>CATEGORY</dt><dd>{incident.category}</dd></div>
+          <div><dt>REPORTED</dt><dd><time datetime={incident.reportedAt}>{incident.reportedLabel}</time></dd></div>
+          <div><dt>ATTACK DATE</dt><dd>{incident.attackDateLabel}</dd></div>
+          <div><dt>PUBLIC UPDATE REVIEWED</dt><dd>{incident.updatedLabel}</dd></div>
+        </dl>
+      </div>
+      <div class="wire-detail__video" aria-label="Video briefing">
+        <WireTV label={incident.tvLabel} strap={"WIRE FILE " + incident.number} />
+        {incident.rumbleUrl
+          ? <a class="wire-video-link" href={incident.rumbleUrl} target="_blank" rel="noopener noreferrer">WATCH THE VIDEO ON RUMBLE ↗</a>
+          : <p class="wire-video-wait">VIDEO BRIEFING<br /><strong>COMING SOON</strong><small>The Rumble link will appear here after upload.</small></p>}
+        {incident.xUrl && <a class="wire-x-link" href={incident.xUrl} target="_blank" rel="noopener noreferrer">VIEW ON X ↗</a>}
+      </div>
+    </div>
+    <div class="wire-detail__content">
+      <div class="wire-detail__sections">
+        <section class="wire-detail__section">
+          <h2>WHAT HAPPENED?</h2>
+          {incident.whatHappened.map(paragraph => <p>{paragraph}</p>)}
+        </section>
+        <section class="wire-detail__section">
+          <h2>WHAT REMAINS UNKNOWN?</h2>
+          <p>{incident.unknowns}</p>
+        </section>
+        <section class="wire-detail__section wire-detail__section--assessment">
+          <p class="wire-assessment-label">AI DEFENSIVE ASSESSMENT // CONDITIONAL</p>
+          <h2>WHAT MIGHT HAVE HELPED?</h2>
+          <p>{incident.mightHaveHelped}</p>
+        </section>
+        <section class="wire-detail__section wire-detail__section--home">
+          <p class="wire-assessment-label">EVERYDAY CYBER DEFENCE</p>
+          <h2>WHAT ABOUT YOUR HOME?</h2>
+          <p>{incident.homeImpact}</p>
+        </section>
+      </div>
+      <aside class="wire-detail__sources">
+        <p class="wire-eyebrow">DOCUMENTATION</p>
+        <h2>SOURCE LOG</h2>
+        <ol>{incident.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ol>
+        <div class="wire-detail__sources-note"><strong>OUR STANDARD</strong><p>Facts are based on the cited disclosures and reports. Mitigation and household-impact sections are AI-assisted commentary, not confirmed findings about the affected organisation or a guarantee of any product capability.</p></div>
+        <a class="wire-btn" href="/wire/">BACK TO THE WIRE <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </article>
+</WireLayout>

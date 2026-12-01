@@ -1,0 +1,25 @@
+---
+import WireTV from "./WireTV.astro";
+import type { WireIncident } from "../../data/wire";
+interface Props { incident: WireIncident; }
+const { incident } = Astro.props;
+const href = '/wire/' + incident.slug + '/';
+---
+<article class="wire-card">
+  <a class="wire-card__image" href={href} aria-label={'Read the case file: ' + incident.title}>
+    <WireTV label={incident.tvLabel} strap={"FILE " + incident.number} />
+  </a>
+  <div class="wire-card__body">
+    <div class="wire-card__topline">
+      <span class="wire-file-id">WIRE / {incident.number}</span>
+      <span class:list={["wire-status", "wire-status--" + incident.statusKind]}>{incident.status}</span>
+    </div>
+    <h3><a href={href}>{incident.title}</a></h3>
+    <p class="wire-card__meta">{incident.region} <span aria-hidden="true">·</span> {incident.sector} <span aria-hidden="true">·</span> <time datetime={incident.reportedAt}>{incident.reportedLabel}</time></p>
+    <p class="wire-card__summary">{incident.summary}</p>
+    <div class="wire-card__bottom">
+      <a class="wire-btn" href={href}>READ CASE FILE <span aria-hidden="true">↗</span></a>
+      {incident.rumbleUrl ? <a href={incident.rumbleUrl} class="wire-card__video" target="_blank" rel="noopener noreferrer">WATCH VIDEO ↗</a> : <span class="wire-card__video wire-card__video--pending">VIDEO COMING SOON</span>}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,40 @@
+---
+import WireLayout from "../../layouts/WireLayout.astro";
+import WireTV from "../../components/wire/WireTV.astro";
+import IncidentCard from "../../components/wire/IncidentCard.astro";
+import { wireIncidents } from "../../data/wire";
+---
+<WireLayout title="The Wire — Cyber Incident Desk" description="Source-linked global cyber incident briefings. What happened, what might have helped, and what it means for your home." canonicalPath="/wire/">
+  <section class="wire-hero" aria-labelledby="wire-title">
+    <div class="wire-hero__copy">
+      <p class="wire-eyebrow">MYTHADIS LABS // CYBER NEWSROOM</p>
+      <h1 class="wire-hero__title poster-heading" id="wire-title">THE <span>WIRE</span></h1>
+      <p class="wire-hero__intro">THE WORLD GETS ATTACKED. <strong>WE PAY ATTENTION.</strong></p>
+      <p class="wire-hero__desc">Real-world cybersecurity incidents, without the noise. What happened, what might have reduced the damage, and why it matters at home.</p>
+      <a href="#incident-files" class="wire-hero__link">OPEN INCIDENT FILES <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="wire-hero__display" aria-label="Retro incident newsroom display">
+      <div class="wire-hero__label">TRANSMISSION // MYTHADIS LABS</div>
+      <WireTV label="PLEASE STAND BY" strap="CYBER NEWS FOR YOU" />
+      <div class="wire-hero__sub">SOURCE-BASED REPORTING <span aria-hidden="true">●</span> AI DEFENSIVE ASSESSMENT</div>
+    </div>
+  </section>
+  <div class="wire-ticker" aria-label="Editorial principles"><strong>THE WIRE</strong><span>WHAT HAPPENED?</span><i aria-hidden="true">/</i><span>WHAT MIGHT HAVE HELPED?</span><i aria-hidden="true">/</i><span>WHAT ABOUT YOUR HOME?</span></div>
+  <section id="incident-files" class="wire-reports" aria-labelledby="reports-title">
+    <div class="wire-section-heading">
+      <div>
+        <p class="wire-eyebrow">RECEIVED // INITIAL FIELD REPORTS</p>
+        <h2 class="poster-heading" id="reports-title">INCIDENT FILES</h2>
+      </div>
+      <div class="wire-section-heading__counter"><span>{String(wireIncidents.length).padStart(2, '0')}</span><small>PUBLISHED BRIEFS</small></div>
+    </div>
+    <p class="wire-reports__note">These first three cases are based on reported incidents and linked primary disclosures. Video briefings will be added after publication to Rumble. The articles distinguish known facts from conditional AI analysis.</p>
+    <div class="wire-card-grid">
+      {wireIncidents.map(incident => <IncidentCard incident={incident} />)}
+    </div>
+  </section>
+  <aside class="wire-disclaimer">
+    <strong>NEWSROOM STANDARD / 01</strong>
+    <p>Incidents are described from linked reporting available at the time of writing. “What might have helped?” is an AI-generated defensive assessment, not a finding about the victim’s actual safeguards. We update conclusions when reliable new evidence becomes available.</p>
+  </aside>
+</WireLayout>

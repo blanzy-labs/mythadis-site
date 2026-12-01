@@ -3,6 +3,7 @@ import WireLayout from "../../layouts/WireLayout.astro";
 import WireTV from "../../components/wire/WireTV.astro";
 import IncidentCard from "../../components/wire/IncidentCard.astro";
 import { wireIncidents } from "../../data/wire";
+const featured = wireIncidents.find(incident => incident.rumbleUrl);
 ---
 <WireLayout title="The Wire — Cyber Incident Desk" description="Source-linked global cyber incident briefings. What happened, what might have helped, and what it means for your home." canonicalPath="/wire/">
   <section class="wire-hero" aria-labelledby="wire-title">
@@ -14,8 +15,12 @@ import { wireIncidents } from "../../data/wire";
       <a href="#incident-files" class="wire-hero__link">OPEN INCIDENT FILES <span aria-hidden="true">↓</span></a>
     </div>
     <div class="wire-hero__display" aria-label="Retro incident newsroom display">
-      <div class="wire-hero__label">TRANSMISSION // MYTHADIS LABS</div>
-      <WireTV label="PLEASE STAND BY" strap="CYBER NEWS FOR YOU" />
+      <div class="wire-hero__label">{featured ? "LATEST VIDEO BRIEFING" : "TRANSMISSION // MYTHADIS LABS"}</div>
+      {featured
+        ? <a class="wire-hero__watch" href={featured.rumbleUrl} target="_blank" rel="noopener noreferrer" aria-label={'Watch on Rumble: ' + featured.title + ' (opens in a new tab)'}>
+            <WireTV label={featured.tvLabel} strap="▶ WATCH ON RUMBLE" />
+          </a>
+        : <WireTV label="PLEASE STAND BY" strap="CYBER NEWS FOR YOU" />}
       <div class="wire-hero__sub">SOURCE-BASED REPORTING <span aria-hidden="true">●</span> AI DEFENSIVE ASSESSMENT</div>
     </div>
   </section>
@@ -28,7 +33,7 @@ import { wireIncidents } from "../../data/wire";
       </div>
       <div class="wire-section-heading__counter"><span>{String(wireIncidents.length).padStart(2, '0')}</span><small>PUBLISHED BRIEFS</small></div>
     </div>
-    <p class="wire-reports__note">These first three cases are based on reported incidents and linked primary disclosures. Video briefings will be added after publication to Rumble. The articles distinguish known facts from conditional AI analysis.</p>
+    <p class="wire-reports__note">Each case draws on reported incidents and linked primary disclosures. {featured && 'Select a TV marked Watch on Rumble to play its video briefing. '}The articles distinguish known facts from conditional AI analysis.</p>
     <div class="wire-card-grid">
       {wireIncidents.map(incident => <IncidentCard incident={incident} />)}
     </div>

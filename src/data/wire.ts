@@ -59,7 +59,7 @@ export const wireIncidents: WireIncident[] = [
       { label: "College Board — Security Incident Updates", url: "https://newsroom.collegeboard.org/securityupdate" },
       { label: "Reuters — incident reporting", url: "https://www.reuters.com/world/us/cyberattack-sat-administrator-college-board-exposed-user-data-organization-says-2026-11-28/" }
     ],
-    rumbleUrl: null,
+    rumbleUrl: "https://rumble.com/v7j7n70-student-accounts-attacked.html",
     xUrl: null
   },
   {
@@ -90,7 +90,7 @@ export const wireIncidents: WireIncident[] = [
     sources: [
       { label: "Flight Centre — ASX disclosure, 26 November 2026", url: "https://announcements.asx.com.au/asxpdf/20261126/pdf/07731r59zrz6zd.pdf" }
     ],
-    rumbleUrl: null,
+    rumbleUrl: "https://rumble.com/v7j7ncs-careful-of-your-travel-bookings.html",
     xUrl: null
   },
   {
@@ -122,7 +122,7 @@ export const wireIncidents: WireIncident[] = [
       { label: "GL.iNet — GoodCloud security notice and updates", url: "https://www.gl-inet.com/blogs/blog/glinet-security-notice-2026-11-20" },
       { label: "GL.iNet — official community announcement", url: "https://forum.gl-inet.com/t/security-notice-goodcloud-remote-management-incident/73056" }
     ],
-    rumbleUrl: null,
+    rumbleUrl: "https://rumble.com/v7j7n1s-good-cloud-compromised.html",
     xUrl: null
   }
 ];

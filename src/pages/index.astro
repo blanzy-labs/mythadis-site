@@ -1,3 +1,9 @@
+---
+import WireTV from "../components/wire/WireTV.astro";
+import { wireIncidents } from "../data/wire";
+
+const featuredWire = [...wireIncidents].sort((a, b) => b.reportedAt.localeCompare(a.reportedAt))[0];
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,12 +12,23 @@
   <title>Security 1st Coding | MYTHADIS LABS</title>
   <meta name="description" content="Explore Mythadis Labs, HDF Home Defense Force and Ground Control. Both cybersecurity systems are in development.">
   <link rel="canonical" href="https://www.mythadis.com/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mythadis Labs">
+  <meta property="og:title" content="MYTHADIS LABS — Security 1st Coding">
+  <meta property="og:description" content="Home Defense Force, Ground Control and The Wire: security software and cyber incident reporting.">
+  <meta property="og:url" content="https://www.mythadis.com/">
+  <meta property="og:image" content="https://www.mythadis.com/mythadis-social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.mythadis.com/mythadis-social-card.png">
   <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="/wire/wire.css">
+  <link rel="stylesheet" href="/wire/completion.css">
 </head>
 <body>
   <div class="site">
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="masthead"><a class="wordmark" href="/" aria-label="Mythadis Labs home">MYTHADIS LABS</a><div class="stripes" aria-hidden="true"><span></span><span></span></div><nav class="nav" aria-label="Main navigation"><a href="/" aria-current="page">HOME</a><span class="sep" aria-hidden="true">/</span><a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span><a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span><a href="/wire/">THE WIRE</a><span class="sep" aria-hidden="true">/</span><a href="/#about">ABOUT</a></nav></header>
+    <header class="masthead"><a class="wordmark" href="/" aria-label="Mythadis Labs home">MYTHADIS LABS</a><div class="stripes" aria-hidden="true"><span></span><span></span></div><nav class="nav" aria-label="Main navigation"><a href="/" aria-current="page">HOME</a><span class="sep" aria-hidden="true">/</span><a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span><a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span><a href="/wire/">THE WIRE</a><span class="sep" aria-hidden="true">/</span><a href="/about/">ABOUT</a></nav></header>
     <main id="main"><section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 class="hero-title poster-heading" id="hero-title"><span>SECURITY <span class="first inline">1st</span></span><span class="red">CODING</span></h1>
@@ -25,9 +42,29 @@
   <div class="system-grid"><article class="system-card"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="green-lamp" aria-hidden="true"></span></div></div><div><h2><span class="slash">/</span>HDF</h2><p>Home Defense Force is designed to discover, learn and defend your network with minimal noise.</p><a class="card-cta" href="/labs/hdf/">OPEN HDF ▶</a></div></article><article class="system-card"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="dial-face" aria-hidden="true"></span></div></div><div><h2><span class="slash">/</span>GROUND CONTROL</h2><p>The behind-the-scenes system for testing, signing and delivering updates. No remote commands to devices.</p><a class="card-cta" href="/labs/ground-control/">OPEN GROUND CONTROL ▶</a></div></article></div>
 </section>
 <div class="divider-stripes" aria-hidden="true"><span></span><span></span></div>
+<section class="home-wire" aria-labelledby="home-wire-heading">
+  <div class="home-wire__mast">
+    <p class="section-label">THE WIRE / CYBER INCIDENT DESK</p>
+    <h2 class="poster-heading" id="home-wire-heading">THE WIRE<span>CYBER NEWS FOR YOU</span></h2>
+    <p>Real attacks. Verified reporting. Practical defensive ideas and what they could mean for your home.</p>
+    <a class="home-wire__all" href="/wire/">OPEN THE NEWSROOM <span aria-hidden="true">↗</span></a>
+  </div>
+  {featuredWire && <article class="home-wire__featured">
+    <a class="home-wire__screen" href={`/wire/${featuredWire.slug}/`} aria-label={`Read incident report: ${featuredWire.title}`}>
+      <WireTV label={featuredWire.tvLabel} strap={`WIRE FILE ${featuredWire.number}`} />
+    </a>
+    <div class="home-wire__copy">
+      <p class="section-label">LATEST FIELD REPORT <span aria-hidden="true">/</span> <time datetime={featuredWire.reportedAt}>{featuredWire.reportedLabel}</time></p>
+      <h3>{featuredWire.title}</h3>
+      <p>{featuredWire.summary}</p>
+      <a class="wire-btn" href={`/wire/${featuredWire.slug}/`}>READ THE CASE FILE <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>}
+</section>
+<div class="divider-stripes" aria-hidden="true"><span></span><span></span></div>
 <section class="principles" aria-label="Our principles"><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="green-lamp" aria-hidden="true"></span></div></div><div><h2>QUIET</h2><p>Most days, you won't hear from us. That's the point.</p></div></article><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="dial-face" aria-hidden="true"></span></div></div><div><h2>HONEST</h2><p>We'll tell you what we can see, and what we can't.</p></div></article><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="door-face" aria-hidden="true"></span></div></div><div><h2>PRIVATE</h2><p>Device behaviour, never browsing history.</p></div></article></section>
 <section class="secondary-band" id="about" aria-labelledby="about-title">
-  <article><small>OUR COMPANY</small><h2 id="about-title">MYTHADIS LABS</h2><p>Mythadis Labs is an AI and security-software initiative within Mythadis Limited, an Irish technology company. Both products are currently in development.</p></article>
+  <article><small>OUR COMPANY</small><h2 id="about-title">MYTHADIS LABS</h2><p>Mythadis Labs is an AI and security-software initiative within Mythadis Limited, an Irish technology company. Both products are currently in development. Our newsroom, The Wire, reports published cyber incidents and explores defensive lessons.</p><a class="home-wire__about" href="/about/">MORE ABOUT MYTHADIS LABS ↗</a></article>
   <article><small>OUR APPROACH</small><h2>SECURITY 1st CODING</h2><p>Build deliberately. Test against real threats. Prefer quiet prevention, clear limits and privacy over alerts for the sake of alerts.</p></article>
 </section></main>
     <footer class="site-footer"><span>© MYTHADIS LABS · IN DEVELOPMENT · SECURITY 1st CODING</span><div class="stripes" aria-hidden="true"><span></span><span></span></div></footer>

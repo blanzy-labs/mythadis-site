@@ -1,14 +1,16 @@
 ---
-import FinalFrontierLayout from "../layouts/FinalFrontierLayout.astro";
+import WireLayout from "../layouts/WireLayout.astro";
 ---
-<FinalFrontierLayout title="404 — Signal Not Found | Mythadis" description="That Mythadis page could not be found. Return to the investigations or send a claim to the lab." noindex canonicalPath={null}>
-  <section class="route-heading not-found">
-    <span class="hero-kicker">404 / SIGNAL NOT FOUND</span>
-    <h1>NOTHING<br /><em>ON THIS CHANNEL.</em></h1>
-    <p>This address may have changed. Pick up the trail from the lab.</p>
-    <nav aria-label="Find your way back"><a href="/">HOME →</a><a href="/watch/">WATCH →</a><a href="/cases/">CASE FILES →</a><a href="/submit/">SUBMIT A CLAIM →</a></nav>
+<WireLayout title="404 — Signal Not Found" description="The Mythadis Labs address you tried to open does not exist." canonicalPath="/404/" noindex>
+  <section class="labs-about__hero">
+    <p class="wire-eyebrow">404 // SIGNAL NOT FOUND</p>
+    <h1 class="poster-heading">OFF THE <span>AIR.</span></h1>
+    <p>THAT ADDRESS ISN'T ON OUR BOARD.</p>
   </section>
-</FinalFrontierLayout>
-<style>
-  .not-found{min-height:55vh}.not-found nav{display:flex;flex-wrap:wrap;gap:18px 28px;margin:30px 0}.not-found nav a{font:900 13px/1.5 Arial;padding:12px 0;text-underline-offset:5px}
-</style>
+  <section class="labs-about__lead">
+    <div><p class="wire-eyebrow">TRY ANOTHER CHANNEL</p><h2 class="poster-heading">BACK TO THE <span>CONTROL ROOM.</span></h2></div>
+    <div><p>That page may have moved or been retired. Start at the Mythadis Labs homepage, or open the cybersecurity newsroom.</p>
+      <p><a class="wire-btn" href="/">HOME ↗</a> <a class="wire-btn" href="/wire/">THE WIRE ↗</a></p>
+    </div>
+  </section>
+</WireLayout>

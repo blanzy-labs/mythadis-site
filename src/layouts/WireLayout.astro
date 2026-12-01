@@ -1,12 +1,37 @@
 ---
+import type { WireIncident } from "../data/wire";
 interface Props {
   title: string;
   description: string;
   canonicalPath: string;
   ogType?: "website" | "article";
+  incident?: WireIncident;
+  noindex?: boolean;
 }
-const { title, description, canonicalPath, ogType = "website" } = Astro.props;
+const {
+  title, description, canonicalPath, ogType = "website",
+  incident, noindex = false,
+} = Astro.props;
 const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
+const socialImage = "https://www.mythadis.com/mythadis-social-card.png";
+const isWire = canonicalPath.startsWith("/wire/");
+const isAbout = canonicalPath === "/about/";
+const publicationDate = incident?.publishedAt;
+const editorialUpdatedDate = incident?.editorialUpdatedAt ?? publicationDate;
+const structuredData = incident ? JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: incident.title,
+  description: incident.summary,
+  mainEntityOfPage: canonical,
+  datePublished: publicationDate,
+  dateModified: editorialUpdatedDate,
+  author: { "@type": "Organization", name: "Mythadis Labs" },
+  publisher: { "@type": "Organization", name: "Mythadis Labs", url: "https://www.mythadis.com/" },
+  image: [socialImage],
+  isAccessibleForFree: true,
+  citation: incident.sources.map(source => source.url),
+}).replace(/</g, "\\u003c") : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,15 +39,31 @@ const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3E5BD" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>{title} | MYTHADIS LABS</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <meta property="og:site_name" content="Mythadis Labs" />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title + " | MYTHADIS LABS"} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:secure_url" content={socialImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mythadis Labs — Cybersecurity, research and original reporting" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title + " | MYTHADIS LABS"} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImage} />
+  {publicationDate && <meta property="article:published_time" content={publicationDate} />}
+  {editorialUpdatedDate && <meta property="article:modified_time" content={editorialUpdatedDate} />}
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  {structuredData && <script type="application/ld+json" set:html={structuredData} />}
   <link rel="stylesheet" href="/labs/labs.css" />
   <link rel="stylesheet" href="/wire/wire.css" />
+  <link rel="stylesheet" href="/wire/completion.css" />
 </head>
 <body>
   <div class="site wire-site">
@@ -34,14 +75,14 @@ const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
         <a href="/">HOME</a><span class="sep" aria-hidden="true">/</span>
         <a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span>
         <a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/wire/" aria-current="page">THE WIRE</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/#about">ABOUT</a>
+        <a href="/wire/" aria-current={isWire ? "page" : undefined}>THE WIRE</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/about/" aria-current={isAbout ? "page" : undefined}>ABOUT</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <span>© MYTHADIS LABS · THE WIRE · SECURITY 1st CODING</span>
-      <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+    <footer class="site-footer wire-footer">
+      <span>© MYTHADIS LABS · SECURITY 1st CODING</span>
+      <nav aria-label="Footer links" class="wire-footer__links"><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/about/">ABOUT</a><a href="/wire/">THE WIRE</a></nav>
     </footer>
   </div>
 </body>

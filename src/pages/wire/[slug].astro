@@ -12,7 +12,7 @@ export function getStaticPaths() {
 interface Props { incident: WireIncident; }
 const { incident } = Astro.props;
 ---
-<WireLayout title={incident.title} description={incident.summary} canonicalPath={'/wire/' + incident.slug + '/'} ogType="article">
+<WireLayout title={incident.title} description={incident.summary} canonicalPath={'/wire/' + incident.slug + '/'} ogType="article" incident={incident}>
   <article class="wire-detail">
     <div class="wire-detail__topbar">
       <a href="/wire/" class="wire-back">← ALL INCIDENT FILES</a>
@@ -31,6 +31,7 @@ const { incident } = Astro.props;
           <div><dt>REPORTED</dt><dd><time datetime={incident.reportedAt}>{incident.reportedLabel}</time></dd></div>
           <div><dt>ATTACK DATE</dt><dd>{incident.attackDateLabel}</dd></div>
           <div><dt>PUBLIC UPDATE REVIEWED</dt><dd>{incident.updatedLabel}</dd></div>
+          <div><dt>MYTHADIS PUBLISHED</dt><dd><time datetime={incident.publishedAt}>1 December 2026</time></dd></div>
         </dl>
       </div>
       <div class="wire-detail__video" aria-label="Video briefing">
@@ -67,6 +68,7 @@ const { incident } = Astro.props;
         <h2>SOURCE LOG</h2>
         <ol>{incident.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ol>
         <div class="wire-detail__sources-note"><strong>OUR STANDARD</strong><p>Facts are based on the cited disclosures and reports. Mitigation and household-impact sections are AI-assisted commentary, not confirmed findings about the affected organisation or a guarantee of any product capability.</p></div>
+        <p class="wire-corrections-cta"><a href="/wire/editorial/">EDITORIAL STANDARDS / REQUEST A CORRECTION ↗</a></p>
         <a class="wire-btn" href="/wire/">BACK TO THE WIRE <span aria-hidden="true">↗</span></a>
       </aside>
     </div>

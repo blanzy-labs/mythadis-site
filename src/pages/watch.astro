@@ -1,29 +1,29 @@
 ---
-import { brand } from "../config/brand";
-import "../styles/case-video.css";
-import FinalFrontierLayout from "../layouts/FinalFrontierLayout.astro";
+import WireLayout from "../layouts/WireLayout.astro";
 import { films } from "../data/films";
 import { publishedFilms, filmHref } from "../lib/films";
 const productions = publishedFilms(films);
 ---
-<FinalFrontierLayout title="Watch Original Films — Mythadis">
-  <section class="route-heading watch-heading">
-    <span class="hero-kicker">{brand.descriptor}</span>
-    <h1>ORIGINAL<br /><em>FILMS.</em></h1>
-    <p>{productions.length ? "Original short films, unusual worlds and animated stories created through AI tools and human imagination." : "FIRST PRODUCTION IN PROGRESS. Our first original short film will be available here once it is finished and approved for release."}</p>
+<WireLayout title="Creative Archive" description="Original AI-assisted film experiments from Mythadis. Cyber incident briefings are published separately in The Wire." canonicalPath="/watch/">
+  <section class="labs-about__hero">
+    <p class="wire-eyebrow">MYTHADIS LABS // CREATIVE ARCHIVE</p>
+    <h1 class="poster-heading">ORIGINAL <span>WORK.</span></h1>
+    <p>AI-ASSISTED FILMMAKING AND EXPERIMENTS.</p>
   </section>
-  <section class="watch-programmes" aria-label="Original productions">
-    {productions.map(film => <article class="watch-programme">
-      <div class="programme-screen" aria-hidden="true">
-        {<img src={film.thumbnail ?? "/images/films/off-air.svg"} alt="" loading="lazy" />}
-        <span class="programme-placeholder">NOW SHOWING</span>
-      </div>
-      <div class="programme-copy">
-        <small>MYTHADIS ORIGINAL FILM</small>
-        <h2><a href={filmHref(film)}>{film.title}</a></h2>
-        <p>{film.synopsis}</p>
-        <div class="programme-bottom"><a href={filmHref(film)}>WATCH THE FILM →</a></div>
-      </div>
+  <section class="labs-about__lead">
+    <div><p class="wire-eyebrow">THE ARCHIVE</p><h2 class="poster-heading">A PLACE FOR <span>CREATIVE WORK.</span></h2></div>
+    <div><p>Mythadis has explored original short films, unusual worlds and animated stories using human ideas and emerging video tools. This archive is separate from the cybersecurity incident reporting in The Wire.</p><p><a class="wire-btn" href="/wire/">VISIT THE CYBER NEWSROOM ↗</a></p></div>
+  </section>
+  <section class="labs-about__cards" aria-label="Original films">
+    {productions.map(film => <article>
+      <p class="wire-eyebrow">ORIGINAL MYTHADIS VIDEO</p>
+      <h2>{film.title}</h2><p>{film.synopsis}</p>
+      <a class="wire-btn" href={filmHref(film)}>VIEW THE FILM ↗</a>
     </article>)}
+    {productions.length === 0 && <article>
+      <p class="wire-eyebrow">ARCHIVE STATUS</p><h2>PLEASE STAND BY</h2>
+      <p>There are no approved original-film releases in this archive yet. For current cyber incident reports, visit The Wire.</p>
+      <a class="wire-btn" href="/wire/">THE WIRE ↗</a>
+    </article>}
   </section>
-</FinalFrontierLayout>
+</WireLayout>

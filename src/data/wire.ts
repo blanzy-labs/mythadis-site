@@ -31,6 +31,41 @@ export interface WireIncident {
 
 export const wireIncidents: WireIncident[] = [
   {
+    slug: "tzrat-android-screen-streaming-malware",
+    number: "004",
+    title: "Android malware beware: TZRat can secretly stream your screen",
+    subject: "TZRat Android remote-access trojan",
+    region: "Romania and United Arab Emirates",
+    sector: "Android mobile devices",
+    category: "Remote-access malware / screen surveillance / credential theft",
+    status: "Confirmed malware activity",
+    statusKind: "confirmed",
+    publishedAt: "2026-12-02",
+    editorialUpdatedAt: "2026-12-02",
+    reportedAt: "2026-12-01",
+    reportedLabel: "1 December 2026",
+    updatedLabel: "1 December 2026 — ESET disclosure",
+    attackDateLabel: "Observed September–October 2026",
+    tvLabel: "ANDROID MALWARE",
+    summary: "ESET discovered TZRat, Android malware posing as Chrome that can secretly stream an infected phone's screen, capture credentials and allow remote control. Activity was observed in Romania and the UAE.",
+    whatHappened: [
+      "In research published on 1 December 2026, ESET described TZRat, an Android remote-access trojan first discovered in September. ESET observed later activity on devices in Romania and the United Arab Emirates in late September and early October. The malicious app impersonated Google Chrome; researchers did not establish how it was distributed.",
+      "ESET found that TZRat can abuse Android Accessibility Services and Android Debug Bridge to gain control of an infected device. It uses the legitimate scrcpy screen-mirroring tool to relay the phone's display without the usual screen-sharing notice. Researchers also documented keylogging, screen recording and commands that can capture lock-screen credentials and interact with apps.",
+      "ESET reported that TZRat had not been distributed through Google Play. It said that Google Play Protect, enabled by default on Android devices with Google Play Services, protects against known versions of the malware."
+    ],
+    unknowns: "Researchers had not established the initial distribution method, the number of infected devices, total financial losses or the operators' precise identity. ESET assessed a Chinese-speaking threat actor with medium confidence based on code and administration-panel clues; this is an assessment, not confirmed attribution. A possible infrastructure overlap with other activity does not prove common control.",
+    mightHaveHelped: "Restricting installation of untrusted apps, monitoring unexpected Accessibility privileges and wireless-debugging pairings, and detecting unusual remote-control behaviour could reduce the risk of similar compromises. Keeping mobile threat protection enabled and limiting developer features when they are not needed may also help. These measures are general defensive possibilities, not proof that every infection would have been blocked.",
+    homeImpact: "An infected Android phone could expose banking activity, personal messages and passwords even when the home Wi-Fi itself is secure. Avoid unofficial Chrome downloads, examine unexpected Accessibility permission requests, keep Google Play Protect active and disable wireless debugging when unused. If compromise is suspected, use a trusted device to secure important accounts and seek reputable device-cleanup guidance.",
+    sources: [
+      { label: "ESET Research — Silent takeover: New Android malware secretly streams screens (1 Dec 2026)", url: "https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/" },
+      { label: "ESET newsroom — TZRat discovery and technical summary (1 Dec 2026)", url: "https://www.eset.com/us/about/newsroom/research/eset-research-android-malware-tzrat-streams-screens/" },
+      { label: "The Record — Android malware campaign reporting (1 Dec 2026)", url: "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation" }
+    ],
+    rumbleUrl: "https://rumble.com/v7j95gi-android-malware-beware.html",
+    xUrl: null
+  },
+
+  {
     slug: "college-board-account-security-incident",
     number: "003",
     title: "College Board investigates account and CSS Profile security incident",

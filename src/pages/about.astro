@@ -1,29 +1,213 @@
 ---
 import WireLayout from "../layouts/WireLayout.astro";
+import "../styles/about-declaration.css";
+
+const commitments = [
+  {
+    number: "01",
+    title: "YOUR HOME BELONGS TO YOU",
+    text: "You should retain ownership and control of the technology that protects your home.",
+  },
+  {
+    number: "02",
+    title: "YOUR PRIVACY IS FUNDAMENTAL",
+    text: "We will not sell your household activity or treat your personal life as a commercial resource.",
+  },
+  {
+    number: "03",
+    title: "NO ADVERTISING PROFILES",
+    text: "We will not build advertising profiles from your household network activity.",
+  },
+  {
+    number: "04",
+    title: "ESSENTIAL CONNECTIVITY COMES FIRST",
+    text: "We will design our products so that essential networking continues to function if a subscription expires or is cancelled.",
+  },
+  {
+    number: "05",
+    title: "PROTECTION MUST BE RESILIENT",
+    text: "We will design core local protection to continue operating when our cloud services become unavailable, within clearly documented technical capabilities.",
+  },
+  {
+    number: "06",
+    title: "HONESTY ABOUT OUR LIMITATIONS",
+    text: "We will explain what our technology can protect, what it cannot protect and where uncertainty remains.",
+  },
+  {
+    number: "07",
+    title: "EVIDENCE BEFORE ASSUMPTION",
+    text: "We will work towards publishing meaningful security effectiveness results, testing methodologies and independently validated findings.",
+  },
+  {
+    number: "08",
+    title: "ACCOUNTABILITY WHEN WE GET IT WRONG",
+    text: "We will acknowledge our mistakes, investigate their causes and take responsibility for correcting them.",
+  },
+  {
+    number: "09",
+    title: "RECOVERY BY DESIGN",
+    text: "We will engineer our products to recover safely from failures, including failures introduced by our own software and updates.",
+  },
+  {
+    number: "10",
+    title: "YOUR FREEDOM MUST OUTLIVE OUR BUSINESS",
+    text: "We will design our products so that your ability to maintain basic household connectivity does not depend upon the continued commercial existence of Mythadis.",
+  },
+];
+
+const culture = [
+  "Curiosity is encouraged.",
+  "Assumptions are challenged.",
+  "Evidence outweighs opinion.",
+  "Security is everyone's responsibility.",
+  "Simplicity is treated as an engineering achievement.",
+  "Mistakes become permanent lessons.",
+  "Customers are treated with respect.",
+  "Excellence extends to the details most people will never see.",
+];
 ---
-<WireLayout title="About Mythadis Labs" description="Mythadis Labs is building Home Defense Force, Ground Control, and The Wire: security software and clear, evidence-led cyber incident reporting." canonicalPath="/about/">
-  <section class="labs-about__hero" aria-labelledby="about-title">
-    <p class="wire-eyebrow">MYTHADIS LABS // ABOUT THE COMPANY</p>
-    <h1 class="poster-heading" id="about-title">BUILD TO <span>DEFEND.</span></h1>
-    <p>SECURITY 1st CODING. HUMAN-DIRECTED AI. EVIDENCE BEFORE ASSUMPTION.</p>
-  </section>
-  <section class="labs-about__lead">
-    <div>
-      <p class="wire-eyebrow">OUR MISSION</p>
-      <h2 class="poster-heading">QUIETER SECURITY. <span>BETTER INFORMATION.</span></h2>
-    </div>
-    <div>
-      <p>Mythadis Labs is an AI and security-software initiative within Mythadis Limited, an Irish technology company. We are developing systems intended to make defensive cybersecurity more understandable and less disruptive.</p>
-      <p>Our software remains in development. We do not present prototypes as proven protection or claim that a product would have prevented a public incident without testing.</p>
-    </div>
-  </section>
-  <section class="labs-about__cards" aria-label="Our work">
-    <article><span class="wire-eyebrow">01 / HOME DEFENCE</span><h2>HOME DEFENSE FORCE</h2><p>Home-network device awareness, behavioural learning and cautious protective responses.</p><a class="wire-btn" href="/labs/hdf/">EXPLORE HDF ↗</a></article>
-    <article><span class="wire-eyebrow">02 / RELEASE SECURITY</span><h2>GROUND CONTROL</h2><p>Private testing, signing and staged delivery of software and detection-content updates. Devices request updates; there is no remote command channel into homes.</p><a class="wire-btn" href="/labs/ground-control/">EXPLORE GROUND CONTROL ↗</a></article>
-    <article><span class="wire-eyebrow">03 / PUBLIC RESEARCH</span><h2>THE WIRE</h2><p>Source-linked cyber incident summaries, conditional AI mitigation ideas and practical household impact notes.</p><a class="wire-btn" href="/wire/">OPEN THE WIRE ↗</a></article>
-  </section>
-  <section class="labs-about__foot">
-    <div><p class="wire-eyebrow">OUR APPROACH</p><h2>TEST THE THREAT.<br />CHECK THE CLAIM.</h2><p>We distinguish verified evidence from hypotheses. Real-world incidents can inform private defensive research, but a news report is not a proven vulnerability.</p></div>
-    <div><p class="wire-eyebrow">CREATIVE WORK</p><h2>ORIGINAL VIDEO</h2><p>Mythadis also explores AI-assisted filmmaking. Earlier creative work has its own archive, separate from security reporting.</p><a href="/watch/">EXPLORE CREATIVE ARCHIVE ↗</a><p><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS ↗</a></p></div>
-  </section>
+<WireLayout
+  title="About Mythadis Labs — Build to Defend"
+  description="Our mission, philosophy and ten commitments: protect people with capable, restrained technology that respects their homes, privacy and freedom."
+  canonicalPath="/about/"
+>
+  <article class="about-declaration">
+    <header class="labs-about__hero about-declaration__hero" aria-labelledby="about-title">
+      <p class="wire-eyebrow">MYTHADIS LABS // ABOUT THE COMPANY</p>
+      <h1 class="poster-heading" id="about-title">BUILD TO <span>DEFEND.</span></h1>
+      <p class="about-declaration__hero-line">HUMAN RESPONSIBILITY. CAPABLE DEFENCE. PEACE OF MIND.</p>
+      <p class="about-declaration__hero-status">MYTHADIS LIMITED · IRELAND <span aria-hidden="true">/</span> PRODUCTS IN DEVELOPMENT</p>
+    </header>
+
+    <section class="about-declaration__section about-declaration__mission" id="mission" aria-labelledby="mission-heading">
+      <div class="about-declaration__section-label"><span>01 / OUR MISSION</span></div>
+      <div class="about-declaration__section-body">
+        <h2 class="poster-heading about-declaration__mission-headline" id="mission-heading">MYTHADIS EXISTS TO GIVE ORDINARY PEOPLE EXTRAORDINARY PROTECTION, <em>WITHOUT REQUIRING EXTRAORDINARY KNOWLEDGE.</em></h2>
+        <div class="about-declaration__prose about-declaration__mission-copy">
+          <p>Technology has become an inseparable part of our lives. It connects our families, supports our livelihoods, manages our homes and stores some of our most personal memories.</p>
+          <p>Yet the responsibility for protecting increasingly complex technology has largely fallen upon people who should never have been expected to become cybersecurity experts.</p>
+          <p class="about-declaration__emphasis">We believe that responsibility needs to change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-declaration__philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="about-declaration__philosophy-heading">
+        <p class="about-declaration__section-label">02 / OUR PHILOSOPHY</p>
+        <h2 class="poster-heading" id="philosophy-heading">A PEACEFUL HOME SHOULD NOT BE A <em>DEFENCELESS ONE.</em></h2>
+      </div>
+      <div class="about-declaration__foundations" aria-label="Three foundational principles">
+        <p>People should be able to live peacefully in their own homes without constantly thinking about cybersecurity.</p>
+        <p>Their protection should be quiet, capable, intelligent, resilient and exceptionally difficult to undermine.</p>
+        <p>And the technology should have the restraint to understand when intervention would cause more harm than good.</p>
+      </div>
+      <div class="about-declaration__philosophy-copy about-declaration__prose">
+        <p>There is a fundamental difference between being peaceful and being harmless.</p>
+        <p>We believe in building technology with the strength to protect, the intelligence to understand, and the restraint to act responsibly.</p>
+        <p>Our purpose is defensive. We have no ambition to develop offensive capabilities or pursue retaliation.</p>
+        <p>We want people to have the freedom to enjoy their technology, live their lives and feel safe in their own homes.</p>
+      </div>
+    </section>
+
+    <section class="about-declaration__engineering" id="engineering" aria-labelledby="engineering-heading">
+      <p class="about-declaration__section-label">03 / WHAT WE ARE BUILDING</p>
+      <h2 class="poster-heading" id="engineering-heading">THE STANDARD <em>WE SET OURSELVES</em></h2>
+      <blockquote class="about-declaration__engineering-statement">
+        Build a cyber defence system capable of protecting a household against threats we have never encountered, recovering from mistakes we have yet to make, and preserving the freedom, privacy and daily lives of the people who trust us.
+      </blockquote>
+      <div class="about-declaration__engineering-copy about-declaration__prose">
+        <p>We recognise that cybersecurity is a constantly evolving challenge. The threats of tomorrow will demand more than the solutions of today.</p>
+        <p>We are exploring how intelligent systems, continuous research, independent validation and human-directed artificial intelligence can work together to make sophisticated protection accessible to everyone.</p>
+        <p>We must understand the consequences of our own decisions with the same seriousness that we approach external threats.</p>
+        <p>A security system that unnecessarily disrupts the people it protects has failed in an important part of its purpose.</p>
+      </div>
+      <p class="about-declaration__status-note"><strong>ENGINEERING OBJECTIVE, NOT A CLAIM OF VERIFIED CAPABILITY.</strong> HDF and Ground Control remain in development. Their protective effectiveness, resilience and recovery behaviour must be demonstrated through testing and independent validation before any such claims can be made.</p>
+    </section>
+
+    <section class="about-declaration__commitments" id="commitments" aria-labelledby="commitments-heading">
+      <div class="about-declaration__commitments-intro">
+        <div>
+          <p class="about-declaration__section-label">04 / THE MYTHADIS COMMITMENTS</p>
+          <h2 class="poster-heading" id="commitments-heading">YOUR HOME. YOUR PRIVACY. <em>OUR RESPONSIBILITY.</em></h2>
+        </div>
+        <div class="about-declaration__prose">
+          <p>These are the commitments guiding the design, development and future operation of our products.</p>
+          <p class="about-declaration__commitments-note">These are design and operational commitments, not assertions that every capability has already been implemented or independently verified.</p>
+        </div>
+      </div>
+      <ol class="about-declaration__commitment-list">
+        {commitments.map(commitment => (
+          <li class="about-declaration__commitment">
+            <span class="about-declaration__commitment-number" aria-hidden="true">{commitment.number}</span>
+            <div>
+              <h3>{commitment.title}</h3>
+              <p>{commitment.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="about-declaration__intelligence" id="intelligence" aria-labelledby="intelligence-heading">
+      <div class="about-declaration__section-lead">
+        <p class="about-declaration__section-label">05 / OUR APPROACH TO INTELLIGENCE</p>
+        <h2 class="poster-heading" id="intelligence-heading">HUMAN RESPONSIBILITY. <em>MACHINE INTELLIGENCE.</em></h2>
+      </div>
+      <div class="about-declaration__prose">
+        <p>Artificial intelligence provides an extraordinary opportunity to accelerate research, improve engineering and address increasingly complex cybersecurity challenges.</p>
+        <p>We believe its use carries an equally significant responsibility.</p>
+        <p>At Mythadis, artificial intelligence will support human judgement, engineering and research. We intend to establish clear boundaries around its authority, independently validate its work and maintain human accountability for consequential decisions.</p>
+        <p class="about-declaration__emphasis">The more capable our technology becomes, the more important our responsibility to govern it becomes.</p>
+      </div>
+    </section>
+
+    <section class="about-declaration__culture" id="culture" aria-labelledby="culture-heading">
+      <div class="about-declaration__section-lead">
+        <p class="about-declaration__section-label">06 / OUR CULTURE</p>
+        <h2 class="poster-heading" id="culture-heading">QUESTION EVERYTHING. <em>PROVE WHAT MATTERS.</em></h2>
+      </div>
+      <div>
+        <p class="about-declaration__culture-intro">We want to build a company where:</p>
+        <ul class="about-declaration__culture-list">
+          {culture.map(value => <li>{value}</li>)}
+        </ul>
+        <p class="about-declaration__culture-close">We believe exceptional products come from people who care deeply about the individuals who will use them.</p>
+      </div>
+    </section>
+
+    <section class="about-declaration__work" id="our-work" aria-labelledby="our-work-heading">
+      <div class="about-declaration__work-intro">
+        <p class="about-declaration__section-label">THE WORK BEHIND THE WORDS</p>
+        <h2 class="poster-heading" id="our-work-heading">WHAT WE ARE <em>BUILDING.</em></h2>
+        <p>Mythadis Labs is an AI and security-software initiative within Mythadis Limited, an Irish technology company. Our products are in development; The Wire is a public cybersecurity reporting and research publication. Creative experiments remain a separate part of our work.</p>
+      </div>
+      <div class="about-declaration__work-grid">
+        <article>
+          <span class="about-declaration__work-number">01 / IN DEVELOPMENT</span>
+          <h3>HOME DEFENSE FORCE</h3>
+          <p>Exploring home-network device awareness, behavioural learning and cautious protective responses. The goal is protection without unnecessary disruption, not a promise of universal prevention.</p>
+          <a href="/labs/hdf/">EXPLORE HDF <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <span class="about-declaration__work-number">02 / IN DEVELOPMENT</span>
+          <h3>GROUND CONTROL</h3>
+          <p>Developing private testing, signing and staged delivery of approved software and detection-content updates. Devices request updates; there is no remote command channel into homes.</p>
+          <a href="/labs/ground-control/">EXPLORE GROUND CONTROL <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <span class="about-declaration__work-number">03 / PUBLICATION</span>
+          <h3>THE WIRE</h3>
+          <p>Source-linked reporting on real cyber incidents, with explicit uncertainty, conditional defensive assessment and practical household implications.</p>
+          <a href="/wire/">OPEN THE WIRE <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="about-declaration__work-links">ALSO FROM MYTHADIS: <a href="/watch/">ORIGINAL VIDEO &amp; CREATIVE ARCHIVE</a> <span aria-hidden="true">/</span> <a href="/wire/editorial/">EDITORIAL STANDARDS &amp; CORRECTIONS</a></p>
+    </section>
+
+    <footer class="about-declaration__closing" aria-labelledby="closing-heading">
+      <p class="about-declaration__section-label">07 / OUR PURPOSE</p>
+      <h2 class="poster-heading" id="closing-heading">WE DEFEND SO THAT OTHERS CAN <em>LIVE IN PEACE.</em></h2>
+      <p>Mythadis Limited<br />Ireland</p>
+    </footer>
+  </article>
 </WireLayout>

@@ -1,0 +1,83 @@
+---
+import WireLayout from "../layouts/WireLayout.astro";
+import "../styles/before-you-buy.css";
+---
+<WireLayout
+  title="Before You Buy — Mythadis Labs"
+  description="Before You Buy is a Mythadis Labs concept in development to help people understand the security, privacy and support trade-offs of connected devices before bringing them home."
+  canonicalPath="/before-you-buy/"
+>
+  <article class="before-buy">
+    <header class="before-buy__hero" aria-labelledby="before-buy-title">
+      <div class="before-buy__hero-copy">
+        <p class="wire-eyebrow">MYTHADIS LABS // HOME DEVICE INTELLIGENCE</p>
+        <h1 class="poster-heading" id="before-buy-title">BEFORE <span>YOU BUY.</span></h1>
+        <p class="before-buy__standfirst">THE RIGHT TIME TO ASK ABOUT SECURITY IS <strong>BEFORE A DEVICE JOINS YOUR HOME.</strong></p>
+        <p class="before-buy__intro">Buying a connected device shouldn't require a degree in cybersecurity. Yet a camera, router, television or smart appliance can bring years of security and privacy decisions into your home.</p>
+        <span class="before-buy__status">IN DEVELOPMENT // NOT YET A LIVE SERVICE</span>
+      </div>
+      <aside class="before-buy__display" aria-label="Before You Buy concept display">
+        <div class="before-buy__display-frame">
+          <div class="before-buy__display-inner">
+            <p>MYTHADIS // DEVICE DESK</p>
+            <strong>KNOW BEFORE<br />YOU CONNECT.</strong>
+            <span>UPDATES <i aria-hidden="true">/</i> PRIVACY <i aria-hidden="true">/</i> SUPPORT</span>
+          </div>
+        </div>
+        <p class="before-buy__display-caption">CONCEPT DISPLAY · NOT A LIVE DEVICE SCAN</p>
+      </aside>
+    </header>
+
+    <section class="before-buy__statement" aria-labelledby="before-buy-statement">
+      <p class="wire-eyebrow">THE IDEA</p>
+      <h2 class="poster-heading" id="before-buy-statement">A BETTER QUESTION THAN <em>“WILL IT WORK?”</em></h2>
+      <p>We want to help households ask whether a device deserves a place in their lives: who maintains it, what it depends on, how it handles information, and what happens when something goes wrong.</p>
+    </section>
+
+    <section class="before-buy__questions" aria-labelledby="before-buy-questions">
+      <div class="before-buy__section-head">
+        <p class="wire-eyebrow">WHAT WE ARE EXPLORING</p>
+        <h2 class="poster-heading" id="before-buy-questions">THREE THINGS TO <em>KNOW FIRST.</em></h2>
+      </div>
+      <div class="before-buy__question-grid">
+        <article>
+          <span class="before-buy__number">01</span>
+          <h3>WHO KEEPS IT SECURE?</h3>
+          <p>How does the manufacturer handle software updates, known vulnerabilities and support over the lifetime of the product?</p>
+        </article>
+        <article>
+          <span class="before-buy__number">02</span>
+          <h3>WHAT DOES IT NEED TO KNOW?</h3>
+          <p>What information does it collect? Does it require a cloud account or remote access? What control does the household retain?</p>
+        </article>
+        <article>
+          <span class="before-buy__number">03</span>
+          <h3>WHAT HAPPENS WHEN THINGS FAIL?</h3>
+          <p>Can the device be recovered after an update problem? Will essential functions work if an online service goes away?</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="before-buy__approach" aria-labelledby="before-buy-approach">
+      <div>
+        <p class="wire-eyebrow">THE APPROACH</p>
+        <h2 class="poster-heading" id="before-buy-approach">LESS GUESSWORK. <em>MORE CONTEXT.</em></h2>
+      </div>
+      <div class="before-buy__approach-copy">
+        <p>Our objective is to translate meaningful device-security research into practical, understandable guidance before a purchase. Where technically feasible, we also want to explore how updates and potential failures could be evaluated before they affect a real household.</p>
+        <p>This work is exploratory. We are not currently providing tested product ratings, universal compatibility assessments, independent certifications or guaranteed security recommendations.</p>
+        <p>Before You Buy would complement, not replace, the defensive work planned for <a href="/labs/hdf/">Home Defense Force</a> and <a href="/labs/ground-control/">Ground Control</a>.</p>
+      </div>
+    </section>
+
+    <footer class="before-buy__close">
+      <p class="wire-eyebrow">OUR STANDARD</p>
+      <h2 class="poster-heading">YOUR HOME. YOUR PRIVACY. <em>OUR RESPONSIBILITY.</em></h2>
+      <p>Good protection should help people make informed decisions without demanding that they become security experts.</p>
+      <nav aria-label="Related Mythadis pages">
+        <a class="wire-btn" href="/about/#commitments">OUR COMMITMENTS <span aria-hidden="true">↗</span></a>
+        <a class="before-buy__back" href="/">BACK TO MISSION CONTROL <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </article>
+</WireLayout>

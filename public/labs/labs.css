@@ -213,3 +213,29 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
   .hero-copy--mission .sticker{margin-left:10px}
   .hero-copy--mission .cta{margin-top:0}
 }
+
+/* CRT SCREEN NAVIGATION / INTERACTIVE
+   The glass itself is the link. Restrict changes to the Labs homepage console. */
+.mission-console--labs .crt-screen-link:link,
+.mission-console--labs .crt-screen-link:visited{
+  color:var(--green);
+  text-decoration:none;
+}
+.mission-console--labs .crt-screen-link{
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:filter .15s ease, box-shadow .15s ease;
+}
+.mission-console--labs .crt-screen-link:hover{
+  filter:brightness(1.17);
+  box-shadow:inset 0 0 20px #000b,0 0 12px #7bd38955;
+}
+.mission-console--labs .crt-screen-link:focus-visible{
+  outline:4px solid var(--green);
+  outline-offset:-8px;
+  box-shadow:inset 0 0 30px #000b,0 0 0 4px var(--ink);
+}
+#mission-console{scroll-margin-top:16px}
+@media(prefers-reduced-motion:reduce){
+  .mission-console--labs .crt-screen-link{transition:none}
+}

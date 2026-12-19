@@ -7,8 +7,8 @@ export const publicRoutes = ["/", "/watch/", "/about/"];
 export const isStudioPath = (path: string) => publicRoutes.includes(path) || /^\/films\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path);
 export const studioIndexable = (ready: boolean, pages: string | undefined, branch: string | undefined) => ready && pages === "1" && branch === "main";
 export const siteMetadata = {
-  title: `${brand.name} | AI Video Production Studio`,
-  description: "Original short films, unusual worlds and animated stories created through AI tools and human imagination.",
+  title: `${brand.name} | Defensive Security, Research and Original Work`,
+  description: "Mythadis Labs: defensive security research, human-directed AI and original public-interest reporting. Products in development.",
 };
 // Existing QA identities, kept outside the approved case schema.
 export const fixtureCaseIds = new Set([

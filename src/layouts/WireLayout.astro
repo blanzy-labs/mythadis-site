@@ -61,7 +61,7 @@ const structuredData = incident ? JSON.stringify({
   {editorialUpdatedDate && <meta property="article:modified_time" content={editorialUpdatedDate} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   {structuredData && <script type="application/ld+json" set:html={structuredData} />}
-  <link rel="stylesheet" href="/labs/labs.css?v=nav-six-20261219" />
+  <link rel="stylesheet" href="/labs/labs.css?v=consistency-20261219" />
   <link rel="stylesheet" href="/wire/wire.css" />
   <link rel="stylesheet" href="/wire/completion.css" />
 </head>
@@ -82,8 +82,8 @@ const structuredData = incident ? JSON.stringify({
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wire-footer">
-      <span>© MYTHADIS LABS · SECURITY 1st CODING</span>
-      <nav aria-label="Footer links" class="wire-footer__links"><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/about/">ABOUT</a><a href="/wire/">THE WIRE</a></nav>
+      <span>© MYTHADIS LABS · MYTHADIS LIMITED, IRELAND · PRODUCTS IN DEVELOPMENT</span>
+      <nav aria-label="Footer links" class="wire-footer__links"><a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/wire/">THE WIRE</a></nav>
     </footer>
   </div>
 </body>

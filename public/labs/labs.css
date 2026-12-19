@@ -322,3 +322,58 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
   .promise-band--mission .mission-read-more{font-size:11px}
   .site-footer--links .footer-links{gap:9px 16px}
 }
+
+/* INTERACTIVE CONSOLE LAMP PAIRS — homepage only.
+   One green, one amber and one red switch each controls two matching square lamps.
+   All three start OFF; effects are cosmetic, not live security telemetry. */
+.mission-console--labs .console-toggle{
+  appearance:none;
+  -webkit-appearance:none;
+  padding:0;
+  font:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  flex-shrink:0;
+}
+.mission-console--labs .console-toggle::after{
+  transition:top .16s ease, transform .16s ease;
+}
+.mission-console--labs .console-toggle[aria-pressed="true"]::after{
+  top:12px;
+  transform:rotate(17deg);
+}
+.mission-console--labs .console-toggle[data-switch="green"][aria-pressed="true"]{border-color:#7BD389}
+.mission-console--labs .console-toggle[data-switch="amber"][aria-pressed="true"]{border-color:#E2B547}
+.mission-console--labs .console-toggle[data-switch="red"][aria-pressed="true"]{border-color:#B93A2B}
+.mission-console--labs .console-toggle:focus-visible{
+  outline:3px solid #fff4cf;
+  outline-offset:4px;
+  box-shadow:0 0 0 2px var(--ink);
+}
+.mission-console--labs .console-lamp{
+  transition:background .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.mission-console--labs .console-lamp[data-lit="false"]{
+  background:radial-gradient(circle at 42% 33%,#56472d 0%,#2b2b21 48%,#171c1a 92%);
+  border-color:#121b17;
+  box-shadow:0 0 0 2px #b6915e,inset 0 0 6px #000b;
+}
+.mission-console--labs .console-lamp[data-light="green"][data-lit="true"]{
+  background:radial-gradient(circle at 38% 30%,#eeffda 0%,#a6f8ae 23%,#7BD389 52%,#267d52 87%);
+  border-color:#16452d;
+  box-shadow:0 0 0 2px #b6915e,0 0 16px 3px #7BD389ba;
+}
+.mission-console--labs .console-lamp[data-light="amber"][data-lit="true"]{
+  background:radial-gradient(circle at 38% 30%,#fff5cd 0%,#ffe39a 23%,#E2B547 55%,#a36a18 87%);
+  border-color:#80541f;
+  box-shadow:0 0 0 2px #b6915e,0 0 16px 3px #E2B547c0;
+}
+.mission-console--labs .console-lamp[data-light="red"][data-lit="true"]{
+  background:radial-gradient(circle at 38% 30%,#ffe1c7 0%,#f27f6c 25%,#B93A2B 56%,#651b15 90%);
+  border-color:#67231e;
+  box-shadow:0 0 0 2px #b6915e,0 0 16px 3px #B93A2Bba;
+}
+@media(prefers-reduced-motion:reduce){
+  .mission-console--labs .console-lamp,
+  .mission-console--labs .console-toggle::after{transition:none}
+}

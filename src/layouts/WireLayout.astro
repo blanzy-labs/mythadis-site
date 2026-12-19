@@ -61,7 +61,7 @@ const structuredData = incident ? JSON.stringify({
   {editorialUpdatedDate && <meta property="article:modified_time" content={editorialUpdatedDate} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   {structuredData && <script type="application/ld+json" set:html={structuredData} />}
-  <link rel="stylesheet" href="/labs/labs.css?v=c1c61bc9" />
+  <link rel="stylesheet" href="/labs/labs.css?v=nav-six-20261219" />
   <link rel="stylesheet" href="/wire/wire.css" />
   <link rel="stylesheet" href="/wire/completion.css" />
 </head>
@@ -73,6 +73,7 @@ const structuredData = incident ? JSON.stringify({
       <div class="stripes" aria-hidden="true"><span></span><span></span></div>
       <nav class="nav" aria-label="Main navigation">
         <a href="/">HOME</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/before-you-buy/" aria-current={canonicalPath === "/before-you-buy/" ? "page" : undefined}>BEFORE YOU BUY</a><span class="sep" aria-hidden="true">/</span>
         <a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span>
         <a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span>
         <a href="/wire/" aria-current={isWire ? "page" : undefined}>THE WIRE</a><span class="sep" aria-hidden="true">/</span>

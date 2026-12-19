@@ -1,12 +1,17 @@
 import type { APIRoute } from "astro";
 import { wireIncidents } from "../data/wire";
+import { films } from "../data/films";
+import { publishedFilms, filmHref } from "../lib/films";
 import { productionOrigin } from "../data/site";
 
-// Only current, public, canonical pages. The /labs/ homepage alias is noindex.
+// Keep only real, indexable canonical public pages in the sitemap.
+// The /labs/ homepage alias is noindex; empty creative archives stay out until launch.
 export const GET: APIRoute = () => {
+  const availableFilms = publishedFilms(films);
   const routes = [
-    "/", "/about/", "/before-you-buy/", "/wire/", "/wire/editorial/",
-    "/labs/hdf/", "/labs/ground-control/", "/watch/",
+    "/", "/about/", "/privacy/", "/before-you-buy/", "/wire/", "/wire/editorial/",
+    "/labs/hdf/", "/labs/ground-control/",
+    ...(availableFilms.length ? ["/watch/", ...availableFilms.map(filmHref)] : []),
     ...wireIncidents.map(incident => "/wire/" + incident.slug + "/"),
   ];
   const entries = [...new Set(routes)].map(path =>

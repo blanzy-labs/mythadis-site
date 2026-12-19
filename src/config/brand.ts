@@ -2,8 +2,8 @@ export const brand = {
   name: "MYTHADIS",
   series: "THE INTERNET SAID WHAT?",
   seriesProse: "The Internet Said What?",
-  descriptor: "AI VIDEO PRODUCTION STUDIO",
-  tagline: "IMAGINATION WITHOUT LIMITS.",
+  descriptor: "TECHNOLOGY, RESEARCH & ORIGINAL WORK",
+  tagline: "YOUR HOME. YOUR PRIVACY. OUR RESPONSIBILITY.",
   caseLabel: "CASE",
   bsMeterLabel: "BS METER",
 };

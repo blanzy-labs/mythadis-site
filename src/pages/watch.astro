@@ -4,7 +4,7 @@ import { films } from "../data/films";
 import { publishedFilms, filmHref } from "../lib/films";
 const productions = publishedFilms(films);
 ---
-<WireLayout title="Creative Archive" description="Original AI-assisted film experiments from Mythadis. Cyber incident briefings are published separately in The Wire." canonicalPath="/watch/">
+<WireLayout title="Creative Archive" description="Original AI-assisted film experiments from Mythadis. Cyber incident briefings are published separately in The Wire." canonicalPath="/watch/" noindex={productions.length === 0}>
   <section class="labs-about__hero">
     <p class="wire-eyebrow">MYTHADIS LABS // CREATIVE ARCHIVE</p>
     <h1 class="poster-heading">ORIGINAL <span>WORK.</span></h1>

@@ -1,0 +1,52 @@
+---
+import WireLayout from "../layouts/WireLayout.astro";
+---
+<WireLayout
+  title="Privacy and Website Data Handling"
+  description="What the current Mythadis Labs website collects through its optional claim submission, how third-party links work, and what remains to be documented."
+  canonicalPath="/privacy/"
+>
+  <article class="privacy-notice">
+    <section class="labs-about__hero" aria-labelledby="privacy-title">
+      <p class="wire-eyebrow">MYTHADIS LABS // DATA HANDLING</p>
+      <h1 class="poster-heading" id="privacy-title">YOUR PRIVACY <span>MATTERS.</span></h1>
+      <p>PUBLIC INFORMATION ABOUT OUR CURRENT WEBSITE, NOT A CLAIM ABOUT UNRELEASED PRODUCTS.</p>
+    </section>
+    <div class="wire-editorial privacy-notice__body">
+      <section>
+        <h2>WHO OPERATES THIS WEBSITE?</h2>
+        <p>Mythadis Limited is an Irish technology company. Mythadis Labs is the name used for its research and security-software work. This page describes data handling visible in the website's current implementation.</p>
+        <p>The commitments in <a href="/about/#commitments">our declaration of purpose</a> guide products being developed. They are not a claim that a household-monitoring service is already operational.</p>
+      </section>
+      <section>
+        <h2>READING OUR PAGES</h2>
+        <p>Pages and public articles can be read without opening an account. Website delivery and security providers may process technical connection information when serving requests. Exact hosting-log settings, service-provider terms and retention arrangements must be confirmed before a complete formal privacy notice can be finalised.</p>
+      </section>
+      <section>
+        <h2>OPTIONAL CLAIM SUBMISSIONS</h2>
+        <p>If the separate <a href="/submit/">claim-submission form</a> is enabled, it asks for the original claim URL, claim summary and reason for investigation. Name, email address and supporting notes are optional. The server verifies submissions using Cloudflare Turnstile and, when configured, stores accepted submissions with a submission identifier and timestamp in Cloudflare KV for editorial triage.</p>
+        <p>The form is part of an older investigation workflow and may not currently accept submissions. Please do not include passwords, personal records or confidential material in a submission.</p>
+      </section>
+      <section>
+        <h2>EXTERNAL SERVICES</h2>
+        <p>Some incident articles link to Rumble, X, news sources and other websites. Following a link takes you to the relevant third-party service, which has its own data-handling practices. The Wire's public correction intake currently uses <a href="/wire/editorial/">GitHub issues</a>, which are publicly visible. Never include personal or confidential details in a public issue.</p>
+      </section>
+      <section>
+        <h2>YOUR DATA PROTECTION RIGHTS</h2>
+        <p>People may have rights to access, correct, erase, restrict or object to certain uses of their personal data under applicable data protection law. <a href="https://www.dataprotection.ie/en/individuals/rights-individuals-under-general-data-protection-regulation" target="_blank" rel="noopener noreferrer">Ireland's Data Protection Commission</a> explains those rights.</p>
+        <p>A verified private contact channel for data-rights requests still needs to be confirmed and published. Until then, do not submit private data through our public GitHub issue tracker.</p>
+      </section>
+      <section>
+        <h2>TRANSPARENCY AND NEXT STEPS</h2>
+        <p>We will refine this information as the company confirms its processing purposes and lawful bases, contact details, service providers, retention periods and any international transfers. Those operational facts cannot responsibly be inferred from website code alone.</p>
+        <p><strong>This is a current-website data-handling explanation, not a final, legally reviewed privacy policy.</strong> It does not substitute for the privacy documentation required before new personal-data services or commercial products launch.</p>
+        <a class="wire-btn" href="/about/#commitments">READ OUR PRIVACY COMMITMENTS ↗</a>
+      </section>
+    </div>
+  </article>
+</WireLayout>
+<style>
+  .privacy-notice .wire-editorial a:not(.wire-btn){font-weight:800;text-underline-offset:4px}
+  .privacy-notice__body section{min-width:0}
+  .privacy-notice__body p{line-height:1.55}
+</style>

@@ -1,6 +1,7 @@
 ---
 import { brand } from "../../config/brand";
 import SocialLinks from "./SocialLinks.astro";
+const current = Astro.url.pathname;
 ---
   <header class="site-header">
     <div class="brand-wrap">
@@ -8,11 +9,17 @@ import SocialLinks from "./SocialLinks.astro";
       <div class="tagline">{brand.tagline}</div>
     </div>
     <nav class="top-nav" aria-label="Primary">
-      <a href="/watch/">WATCH</a>
-      <a href="/#productions">PRODUCTIONS</a>
-      <a href="/before-you-buy/">BEFORE YOU BUY</a>
-      <a href="/wire/">THE WIRE</a>
-      <a href="/about/">ABOUT</a>
+      <a href="/" aria-current={current === "/" ? "page" : undefined}>HOME</a>
+      <a href="/before-you-buy/" aria-current={current === "/before-you-buy/" ? "page" : undefined}>BEFORE YOU BUY</a>
+      <a href="/labs/hdf/">HDF</a>
+      <a href="/labs/ground-control/">GROUND CONTROL</a>
+      <a href="/wire/" aria-current={current.startsWith("/wire/") ? "page" : undefined}>THE WIRE</a>
+      <a href="/about/" aria-current={current === "/about/" ? "page" : undefined}>ABOUT</a>
       <SocialLinks />
     </nav>
   </header>
+<style>
+  .top-nav{flex-wrap:wrap;justify-content:flex-end;column-gap:clamp(10px,1.3vw,18px);row-gap:12px}
+  .top-nav a[aria-current="page"]{color:var(--mustard)}
+  @media(max-width:980px){.top-nav{justify-content:flex-start}}
+</style>

@@ -1,13 +1,14 @@
 ---
-import { brand } from "../../config/brand";
 import { editorialStandardsHref } from "../../config/editorial";
 interface Props { archive?: boolean; }
 const { archive = false } = Astro.props;
 ---
 
   <footer class="site-footer" id="about">
-    <span>{brand.name} / {brand.descriptor}</span>
-    <span>{brand.tagline}</span>
+    <span>© MYTHADIS LABS · MYTHADIS LIMITED, IRELAND</span>
+    <nav class="archive-footer-nav" aria-label="Footer links">
+      <a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/wire/">THE WIRE</a>
+    </nav>
     {archive && <p class="footer-editorial">BS Meter ratings are Mythadis editorial opinions based on the evidence available at publication. <a href={editorialStandardsHref}>Editorial Standards</a></p>}
   </footer>
 
@@ -15,4 +16,7 @@ const { archive = false } = Astro.props;
 .site-footer{flex-wrap:wrap;gap:12px 24px}
 .footer-editorial{flex-basis:100%;margin:0;max-width:85ch;font-weight:400;line-height:1.6}
 .footer-editorial a{font-weight:900;text-underline-offset:3px}
+.archive-footer-nav{display:flex;flex-wrap:wrap;gap:12px 20px;font:900 11px/1.5 monospace}
+.archive-footer-nav a{text-underline-offset:4px}
+.archive-footer-nav a:hover{color:var(--mustard)}
 </style>

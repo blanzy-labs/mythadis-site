@@ -7,7 +7,8 @@ import "../styles/analog-future.css";
 interface Props { title?: string; description?: string; canonicalPath?: string | null; socialImage?: string; ogType?: "website" | "article"; noindex?: boolean; }
 const { title = siteMetadata.title, description = siteMetadata.description, canonicalPath = Astro.url.pathname, socialImage, ogType = "website", noindex = false } = Astro.props;
 const canonical = canonicalPath ? new URL(canonicalPath, productionOrigin) : undefined;
-const image = socialImage?.startsWith("/") && !socialImage.startsWith("//") ? new URL(socialImage, productionOrigin) : undefined;
+const shareImage = socialImage ?? "/mythadis-social-card.png";
+const image = shareImage.startsWith("/") && !shareImage.startsWith("//") ? new URL(shareImage, productionOrigin) : undefined;
 const studio = isStudioPath(Astro.url.pathname);
 const archive = /^\/(cases|evidence|submit|editorial-standards)(\/|$)/.test(Astro.url.pathname);
 const preventIndexing = noindex || !studio || !studioIndexable(studioLaunchReady, import.meta.env.CF_PAGES, import.meta.env.CF_PAGES_BRANCH);
@@ -17,6 +18,7 @@ const preventIndexing = noindex || !studio || !studioIndexable(studioLaunchReady
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=96cecb0c" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical.href} />}
@@ -26,6 +28,10 @@ const preventIndexing = noindex || !studio || !studioIndexable(studioLaunchReady
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}
     {image && <meta property="og:image" content={image.href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image.href} />}
     {preventIndexing && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>

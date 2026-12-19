@@ -280,3 +280,45 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
   .masthead>.nav{column-gap:13px;row-gap:3px}
   .masthead .nav a{font-size:15px;padding:7px 3px 8px}
 }
+
+/* SITE CONSISTENCY 2026-12-19 — shared disclosure/footer treatment. */
+.promise-band--mission .mission-read-more{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin-top:12px;
+  font:900 12px/1.35 'Courier New',monospace;
+  letter-spacing:.075em;
+  color:var(--paper);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.promise-band--mission .mission-read-more:hover{color:var(--mustard)}
+.site-footer.site-footer--links{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  white-space:normal;
+}
+.site-footer--links>span{
+  font:italic 900 clamp(14px,1.35vw,19px)/1.28 Impact,'Arial Black',sans-serif;
+}
+.site-footer--links .footer-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 20px;
+}
+.site-footer--links .footer-links a{
+  text-decoration:underline;
+  text-underline-offset:4px;
+  font:900 12px/1.45 'Courier New',monospace;
+  letter-spacing:.03em;
+}
+.site-footer--links .footer-links a:hover{color:var(--red)}
+@media(max-width:480px){
+  .promise-band--mission .mission-read-more{font-size:11px}
+  .site-footer--links .footer-links{gap:9px 16px}
+}

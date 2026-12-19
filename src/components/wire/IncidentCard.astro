@@ -19,7 +19,7 @@ const href = '/wire/' + incident.slug + '/';
       <span class:list={["wire-status", "wire-status--" + incident.statusKind]}>{incident.status}</span>
     </div>
     <h3><a href={href}>{incident.title}</a></h3>
-    <p class="wire-card__meta">{incident.region} <span aria-hidden="true">·</span> {incident.sector} <span aria-hidden="true">·</span> <time datetime={incident.reportedAt}>{incident.reportedLabel}</time></p>
+    <p class="wire-card__meta">{incident.region} <span aria-hidden="true">·</span> {incident.sector} <span aria-hidden="true">·</span> REPORTED <time datetime={incident.reportedAt}>{incident.reportedLabel}</time></p>
     <p class="wire-card__summary">{incident.summary}</p>
     <div class="wire-card__bottom">
       <a class="wire-btn" href={href}>READ CASE FILE <span aria-hidden="true">↗</span></a>

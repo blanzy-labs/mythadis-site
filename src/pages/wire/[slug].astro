@@ -31,7 +31,7 @@ const { incident } = Astro.props;
           <div><dt>REPORTED</dt><dd><time datetime={incident.reportedAt}>{incident.reportedLabel}</time></dd></div>
           <div><dt>ATTACK DATE</dt><dd>{incident.attackDateLabel}</dd></div>
           <div><dt>PUBLIC UPDATE REVIEWED</dt><dd>{incident.updatedLabel}</dd></div>
-          <div><dt>MYTHADIS PUBLISHED</dt><dd><time datetime={incident.publishedAt}>1 December 2026</time></dd></div>
+          <div><dt>MYTHADIS PUBLISHED</dt><dd><time datetime={incident.publishedAt}>{new Date(incident.publishedAt + "T00:00:00Z").toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></dd></div>
         </dl>
       </div>
       <div class="wire-detail__video" aria-label="Video briefing">

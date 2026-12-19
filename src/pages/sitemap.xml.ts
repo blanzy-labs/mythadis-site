@@ -5,7 +5,7 @@ import { productionOrigin } from "../data/site";
 // Only current, public, canonical pages. The /labs/ homepage alias is noindex.
 export const GET: APIRoute = () => {
   const routes = [
-    "/", "/about/", "/wire/", "/wire/editorial/",
+    "/", "/about/", "/before-you-buy/", "/wire/", "/wire/editorial/",
     "/labs/hdf/", "/labs/ground-control/", "/watch/",
     ...wireIncidents.map(incident => "/wire/" + incident.slug + "/"),
   ];

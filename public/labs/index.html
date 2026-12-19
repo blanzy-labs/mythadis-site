@@ -14,7 +14,8 @@
   <meta property="og:url" content="https://www.mythadis.com/">
   <meta property="og:image" content="https://www.mythadis.com/mythadis-social-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="labs.css?v=consistency-20261219">
+  <link rel="stylesheet" href="labs.css?v=console-switches-20261219">
+  <script src="/labs/console-switches.js" defer></script>
 </head>
 <body>
   <div class="site">
@@ -25,7 +26,24 @@
     <h1 class="hero-sub hero-sub--commitment hero-sub--primary" id="hero-title">YOUR HOME. YOUR PRIVACY. OUR RESPONSIBILITY.</h1>
     <span class="sticker">IN DEVELOPMENT</span>
     <a class="cta" href="#mission-console"><span>EXPLORE THE SYSTEM</span><span class="arrow" aria-hidden="true">▶</span></a>
-  </div><div class="console-stage" id="mission-console"><div class="mission-console mission-console--labs" role="group" aria-label="Interactive Mythadis mission-control screens: Before You Buy, Home Defense Force and Ground Control."><div class="console-shell"><div class="console-screenbank"><div class="console-screenrow top-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/before-you-buy/" aria-label="Explore Before You Buy"><strong class="crt-title crt-title--before-you-buy">BEFORE<br>YOU BUY</strong></a></div><div class="crt "><div class="crt-glass"><div class="colorbars" aria-label="Colour test pattern and PLEASE STAND BY"><i></i><i></i><i></i><i></i><i></i><strong>PLEASE STAND BY</strong></div></div></div></div><div class="console-screenrow bottom-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/hdf/" aria-label="Explore Home Defense Force"><strong class="crt-title">HDF</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/ground-control/" aria-label="Explore Ground Control"><strong class="crt-title">GROUND<br>CONTROL</strong></a></div></div></div><div class="controls" aria-label="Decorative analog controls"><div class="lamp-cluster" aria-hidden="true"><i class="amber-lamp"></i><i class="amber-lamp"></i><i class="amber-lamp"></i></div><div class="knob-cluster" aria-hidden="true"><i class="knob"></i><i class="knob"></i><i class="knob"></i></div><div class="switch-cluster" aria-hidden="true"><i class="toggle"></i><i class="toggle"></i><i class="toggle"></i></div><div class="lamp-cluster" aria-hidden="true"><i class="amber-lamp"></i><i class="amber-lamp"></i><i class="amber-lamp"></i></div></div></div><div class="console-foot" aria-hidden="true"></div></div></div></section>
+  </div><div class="console-stage" id="mission-console"><div class="mission-console mission-console--labs" role="group" aria-label="Interactive Mythadis mission-control screens: Before You Buy, Home Defense Force and Ground Control."><div class="console-shell"><div class="console-screenbank"><div class="console-screenrow top-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/before-you-buy/" aria-label="Explore Before You Buy"><strong class="crt-title crt-title--before-you-buy">BEFORE<br>YOU BUY</strong></a></div><div class="crt "><div class="crt-glass"><div class="colorbars" aria-label="Colour test pattern and PLEASE STAND BY"><i></i><i></i><i></i><i></i><i></i><strong>PLEASE STAND BY</strong></div></div></div></div><div class="console-screenrow bottom-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/hdf/" aria-label="Explore Home Defense Force"><strong class="crt-title">HDF</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/ground-control/" aria-label="Explore Ground Control"><strong class="crt-title">GROUND<br>CONTROL</strong></a></div></div></div><div class="controls" role="group" aria-label="Three independent console light switches">
+  <div class="lamp-cluster" aria-hidden="true">
+    <i class="amber-lamp console-lamp" data-light="green" data-lit="false"></i>
+    <i class="amber-lamp console-lamp" data-light="amber" data-lit="false"></i>
+    <i class="amber-lamp console-lamp" data-light="red" data-lit="false"></i>
+  </div>
+  <div class="knob-cluster" aria-hidden="true"><i class="knob"></i><i class="knob"></i><i class="knob"></i></div>
+  <div class="switch-cluster">
+    <button class="toggle console-toggle" type="button" data-switch="green" aria-label="Green console lights" aria-pressed="false"></button>
+    <button class="toggle console-toggle" type="button" data-switch="amber" aria-label="Amber console lights" aria-pressed="false"></button>
+    <button class="toggle console-toggle" type="button" data-switch="red" aria-label="Red console lights" aria-pressed="false"></button>
+  </div>
+  <div class="lamp-cluster" aria-hidden="true">
+    <i class="amber-lamp console-lamp" data-light="green" data-lit="false"></i>
+    <i class="amber-lamp console-lamp" data-light="amber" data-lit="false"></i>
+    <i class="amber-lamp console-lamp" data-light="red" data-lit="false"></i>
+  </div>
+</div></div><div class="console-foot" aria-hidden="true"></div></div></div></section>
 <div class="promise-band promise-band--mission">
   <img class="round-badge" src="/labs/mythadis-mission.webp" width="155" height="155" alt="">
   <p><span class="mission-label">OUR MISSION</span> Build a cyber defence system capable of protecting a household against threats. <a class="mission-read-more" href="/about/#engineering">READ THE FULL MISSION ↗</a></p>

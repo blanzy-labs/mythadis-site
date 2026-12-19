@@ -157,3 +157,24 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 
 .skip-link{position:absolute;left:-9999px;top:0;z-index:20;padding:8px;background:var(--paper);color:var(--ink)}.skip-link:focus{left:20px}
+
+/* Homepage editorial update — stronger privacy pledge and Before You Buy CRT.
+   Shared with /labs/ homepage alias; does not change HDF or Ground Control screens. */
+.hero-sub--commitment{
+  max-width:600px;
+  margin:0 0 23px;
+  font:italic 900 clamp(24px,2.5vw,37px)/1.07 Impact,'Arial Narrow','Arial Black',sans-serif;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+.mission-console--labs .crt-title--before-you-buy{
+  font-size:clamp(21px,2.85vw,45px);
+  line-height:1.03;
+  letter-spacing:.01em;
+}
+.promise-band--mission p{line-height:1.2}
+@media(max-width:480px){
+  .hero-sub--commitment{font-size:clamp(22px,6.1vw,29px);line-height:1.1}
+  .mission-console--labs .crt-title--before-you-buy{font-size:clamp(19px,5.4vw,25px)}
+}

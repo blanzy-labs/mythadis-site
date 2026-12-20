@@ -24,6 +24,17 @@ functions/api/claims.ts explicitly sets no-store, anti-framing, privacy/referrer
 - The audit step is intentionally NON-BLOCKING while alerts are reviewed. A green build does not mean there are no vulnerable dependencies. Review audit warnings and prioritise fixes; convert the scan into a hard gate once findings are resolved.
 - tests/site-security.test.mjs checks the browser policies, function response headers and Dependabot configuration.
 
+## Initial dependency audit — 20 December 2026
+
+The first audit of the existing frozen lockfile reported **62 advisories: 2 critical, 24 high, 27 moderate and 9 low**. This is a material follow-up, not a clean dependency result. The audit step remains non-blocking to deploy the independent header protection, but all critical/high findings require a tracked remediation and subsequent clean audit.
+
+- Astro critical advisory **GHSA-26w7-cxv4-gfx2**: AVIF optimisation RCE when processing attacker-controlled images; affected Astro < 7.2.8, patched 7.2.8. The site uses build-time Astro static generation. There is no indication this specific condition is exploitable through the public pages without a path for adversaries to supply an AVIF image to the build.
+- Vite critical advisory **GHSA-p4f5-76q4-ffq7**: exposed development-server code execution; vulnerable Vite 8.0.0–8.1.6, patched 8.1.7. Vite development servers are not Cloudflare Pages' production runtime, but developer machine exposure matters.
+- Other high advisories are reported in transitive dependencies including fast-uri, undici, zod, sharp, smol-toml, svgo and source-map-js; individual use and patches must be verified.
+- A separate build-tool warning reported **pnpm 11.12.0 as broken/deprecated**. This release updates the repository and CI to pnpm 11.13.1 (the fixed 11.x release) without changing the existing lockfile.
+- **Next remediation:** use Dependabot's reviewable update PRs to refresh the lockfile and direct Astro dependency; prioritise the critical patches and rerun `pnpm audit --audit-level high` until the high/critical categories are clear. A green build is not sufficient evidence of vulnerability remediation.
+- Do not expose `astro dev --host 0.0.0.0` or similar dev servers to untrusted networks during this period.
+
 ## Live verification checklist
 - [ ] Confirm Cloudflare production deploy and GitHub quality job succeeded.
 - [ ] Inspect response headers (not just HTML meta tags) on https://www.mythadis.com/ , /about/ , /wire/ , /before-you-buy/ , /labs/hdf/ and /labs/ground-control/. Confirm CSP enforcing and report-only are separate.

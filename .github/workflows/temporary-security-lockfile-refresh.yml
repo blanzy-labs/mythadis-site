@@ -1,0 +1,54 @@
+# Temporary branch-only workflow to regenerate the authentic pnpm lockfile.
+# Remove this workflow from the PR after the audited lockfile has been committed.
+name: Temporary critical-advisory lockfile regeneration
+on:
+  push:
+    branches:
+      - security/remediate-astro-vite-critical-2026-12-20
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/security/remediate-astro-vite-critical-2026-12-20'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Regenerate lockfile with pinned critical fixes
+        run: pnpm install --no-frozen-lockfile
+      - name: Verify the two critical fixes are truly resolved
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const lock = fs.readFileSync('pnpm-lock.yaml', 'utf8');
+          if (!/^\s{2}astro@7\.2\.8:/m.test(lock)) throw Error('Astro is not locked at patched 7.2.8');
+          if (!/^\s{2}vite@8\.1\.7:/m.test(lock)) throw Error('Vite is not locked at patched 8.1.7');
+          if (/^\s{2}astro@7\.2\.[0-7]:/m.test(lock)) throw Error('Vulnerable Astro remains in lockfile');
+          if (/^\s{2}vite@8\.1\.[0-6]:/m.test(lock)) throw Error('Vulnerable Vite remains in lockfile');
+          console.log('Patched Astro and Vite are locked; vulnerable entries absent.');
+          JS
+          pnpm audit --audit-level critical
+      - name: Validate Astro types and components
+        run: pnpm check
+      - name: Build production website
+        run: pnpm build
+      - name: Run existing automated tests
+        run: node --experimental-strip-types --test tests/*.test.mjs
+      - name: Commit only the generated lockfile to the same feature branch
+        run: |
+          if ! git diff --quiet -- pnpm-lock.yaml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pnpm-lock.yaml
+            git commit -m "security(deps): regenerate verified patched Astro and Vite lockfile"
+            git push origin HEAD:refs/heads/security/remediate-astro-vite-critical-2026-12-20
+          else
+            echo "Lockfile already matches patched requirements."
+          fi

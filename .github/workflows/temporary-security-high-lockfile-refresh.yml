@@ -42,7 +42,7 @@ jobs:
             }
             console.log(name, versions.map(v=>v.join('.')).join(', '));
           }
-          const astro = [...lock.matchAll(/^  astro@(\\d+)\\.(\\d+)\\.(\\d+):/gm)].map(m=>m.slice(1).map(Number));
+          const astro = [...lock.matchAll(new RegExp('^  astro@(\\d+)\\.(\\d+)\\.(\\d+):', 'gm'))].map(m=>m.slice(1).map(Number));
           if (!astro.length || astro.some(v=>v[0]<7||(v[0]===7&&(v[1]<2||(v[1]===2&&v[2]<8)))))
             throw Error('Astro critical fix regressed');
           JS

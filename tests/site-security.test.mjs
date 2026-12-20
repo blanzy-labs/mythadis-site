@@ -59,5 +59,5 @@ test('Dependabot monitors pinned deployment dependencies but does not auto-merge
   const ci = read('.github/workflows/site-quality.yml');
   assert.match(ci, /version: 11\.13\.1/);
   assert.match(ci, /pnpm audit --audit-level high/);
-  assert.match(ci, /continue-on-error: true/);
+  assert.doesNotMatch(ci, /continue-on-error: true/);
 });

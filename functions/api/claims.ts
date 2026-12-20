@@ -16,7 +16,16 @@ const MAX_BYTES = 32768;
 const unavailable = "The lab could not receive your claim. Please try again later.";
 type Payload = { ok: boolean; message?: string; errors?: Record<string, string>; submission_id?: string };
 function reply(request: Request, status: number, payload: Payload): Response {
-  const headers = new Headers({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+  // Pages _headers applies only to static assets, not responses from this Function.
+  const headers = new Headers({
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+    "Vary": "Accept",
+  });
   if (status === 405) headers.set("Allow", "POST");
   if (request.headers.get("Accept")?.includes("application/json")) {
     headers.set("Content-Type", "application/json; charset=utf-8");

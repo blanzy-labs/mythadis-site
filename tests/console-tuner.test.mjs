@@ -16,9 +16,9 @@ test('both homepage consoles have exactly one interactive middle knob with a cha
     assert.match(source, /id="console-tuner-status" class="console-tuner-status" aria-live="polite"/);
     assert.match(source, /src="\/labs\/console-tuner\.js" defer/);
     for (const target of channelLinks) assert.ok(source.includes('href="' + target + '"'));
-    // The top-right colour-bar TV now serves The Wire; the original colour pattern stays intact.
-    assert.match(source, /<a class="crt-glass crt-screen-link" href="\/wire\/" aria-label="Explore The Wire">/);
-    assert.match(source, /<div class="colorbars" aria-hidden="true"><i><\/i><i><\/i><i><\/i><i><\/i><i><\/i><strong>THE WIRE<\/strong><\/div>/);
+    // The Wire now shares the other CRTs' green phosphor display; only its smaller label is adjusted.
+    assert.match(source, /<a class="crt-glass crt-screen-link" href="\/wire\/" aria-label="Explore The Wire"><strong class="crt-title crt-title--wire">THE<br>WIRE<\/strong><\/a>/);
+    assert.doesNotMatch(source, /<div class="colorbars"/);
     assert.doesNotMatch(source, /PLEASE STAND BY/);
     // Existing independent light-switch feature is preserved.
     assert.equal((source.match(/class="toggle console-toggle"/g) ?? []).length, 3);

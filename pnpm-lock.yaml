@@ -31,8 +31,8 @@ importers:
         specifier: ^5.2.8
         version: 5.2.8
       '@fontsource/newsreader':
-        specifier: ^5.2.10
-        version: 5.2.10
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/source-sans-3':
         specifier: ^5.2.9
         version: 5.2.9
@@ -470,8 +470,8 @@ packages:
   '@fontsource/manrope@5.2.8':
     resolution: {integrity: sha512-gJHJmcuUk7qWcNCfcAri/DJQtXtBYqi9yKratr4jXhSo0I3xUtNNKI+igQIcw5c+m95g0vounk8ZnX/kb8o0TA==}
 
-  '@fontsource/newsreader@5.2.10':
-    resolution: {integrity: sha512-TFaYzoFhDqarUyV2yYjgZZEwT4bpaj6sGBnXSnFknQ/QB8/9LzfY6IO9+inHOX4zzPp87Z7/KuG1OI5gr91Q3A==}
+  '@fontsource/newsreader@5.3.1':
+    resolution: {integrity: sha512-J5p6/1kMOBRwz09Jg+7S2TI3nIe/zYrIIW9ZK1LA4Xm2onRR2vd5BYMoisQ3/jeu/i9bzbTuf6i8b6BJCrdRdw==}
 
   '@fontsource/source-sans-3@5.2.9':
     resolution: {integrity: sha512-u3ymIq4rfmCCyB9MEw/sFR5lPVJ1yTNXmIMbUz+9kVCFIHvNtfzXOEBuvkg3Tk0zhmioPeJ28ZK5smZ7TurezQ==}
@@ -2390,7 +2390,7 @@ snapshots:
 
   '@fontsource/manrope@5.2.8': {}
 
-  '@fontsource/newsreader@5.2.10': {}
+  '@fontsource/newsreader@5.3.1': {}
 
   '@fontsource/source-sans-3@5.2.9': {}
 

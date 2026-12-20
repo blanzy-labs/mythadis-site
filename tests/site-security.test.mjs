@@ -54,4 +54,10 @@ test('Dependabot monitors pinned deployment dependencies but does not auto-merge
   assert.match(config, /package-ecosystem: github-actions/);
   assert.match(config, /interval: weekly/);
   assert.doesNotMatch(config, /auto-merge/i);
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.packageManager, 'pnpm@11.13.1');
+  const ci = read('.github/workflows/site-quality.yml');
+  assert.match(ci, /version: 11\.13\.1/);
+  assert.match(ci, /pnpm audit --audit-level high/);
+  assert.match(ci, /continue-on-error: true/);
 });

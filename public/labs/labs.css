@@ -456,3 +456,13 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
   .mission-console--labs .console-tuner,
   .mission-console--labs .crt-screen-link{transition:none}
 }
+
+/* WIRE CRT GREEN SCREEN MATCH — same screen, ink and glow as the other three.
+   Only the smaller upper-right label needs a font-size adjustment. */
+.mission-console--labs .crt-title--wire{
+  font-size:clamp(20px,2.1vw,36px);
+  line-height:1.03;
+}
+@media(max-width:480px){
+  .mission-console--labs .crt-title--wire{font-size:clamp(14px,4.4vw,19px)}
+}

@@ -24,7 +24,9 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Review high and critical dependency advisories (non-blocking until triaged)
+      - name: Block critical dependency advisories
+        run: pnpm audit --audit-level critical
+      - name: Review remaining high dependency advisories (non-blocking until triaged)
         run: pnpm audit --audit-level high
         continue-on-error: true
       - name: Astro type and component checks

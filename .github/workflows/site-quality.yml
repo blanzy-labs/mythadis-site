@@ -20,10 +20,13 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.16.0'
+          node-version: '22'
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Review high and critical dependency advisories (non-blocking until triaged)
+        run: pnpm audit --audit-level high
+        continue-on-error: true
       - name: Astro type and component checks
         run: pnpm check
       - name: Astro production build

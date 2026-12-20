@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(path, 'utf8');
-const channelLinks = ['/before-you-buy/', '/labs/hdf/', '/labs/ground-control/'];
+const channelLinks = ['/before-you-buy/', '/labs/hdf/', '/labs/ground-control/', '/wire/'];
 
 test('both homepage consoles have exactly one interactive middle knob with a channel readout', () => {
   for (const path of ['src/pages/index.astro', 'public/labs/index.html']) {
@@ -16,6 +16,10 @@ test('both homepage consoles have exactly one interactive middle knob with a cha
     assert.match(source, /id="console-tuner-status" class="console-tuner-status" aria-live="polite"/);
     assert.match(source, /src="\/labs\/console-tuner\.js" defer/);
     for (const target of channelLinks) assert.ok(source.includes('href="' + target + '"'));
+    // The top-right colour-bar TV now serves The Wire; the original colour pattern stays intact.
+    assert.match(source, /<a class="crt-glass crt-screen-link" href="\/wire\/" aria-label="Explore The Wire">/);
+    assert.match(source, /<div class="colorbars" aria-hidden="true"><i><\/i><i><\/i><i><\/i><i><\/i><i><\/i><strong>THE WIRE<\/strong><\/div>/);
+    assert.doesNotMatch(source, /PLEASE STAND BY/);
     // Existing independent light-switch feature is preserved.
     assert.equal((source.match(/class="toggle console-toggle"/g) ?? []).length, 3);
     assert.equal((source.match(/class="amber-lamp console-lamp"/g) ?? []).length, 6);
@@ -68,17 +72,17 @@ function createFixture(withWire = true) {
 test('rotary knob cycles Before You Buy, HDF, Ground Control and The Wire without navigation', () => {
   const { screens, tuner, status, wireFeature, wireNavigation } = createFixture();
   assert.equal(status.textContent, 'CH 01 · BEFORE YOU BUY');
-  assert.deepEqual(screens.map(s => s.dataset.tuned), ['true','false','false']);
+  assert.deepEqual(screens.map(s => s.dataset.tuned), ['true','false','false','false']);
   assert.equal(wireFeature.dataset.tuned, 'false');
   tuner.click();
   assert.equal(status.textContent, 'CH 02 · HDF');
-  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','true','false']);
+  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','true','false','false']);
   tuner.click();
   assert.equal(status.textContent, 'CH 03 · GROUND CONTROL');
-  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','false','true']);
+  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','false','true','false']);
   tuner.click();
   assert.equal(status.textContent, 'CH 04 · THE WIRE');
-  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','false','false']);
+  assert.deepEqual(screens.map(s => s.dataset.tuned), ['false','false','false','true']);
   assert.equal(wireFeature.dataset.tuned, 'true');
   assert.equal(wireNavigation.dataset.tuned, 'true');
   tuner.click();

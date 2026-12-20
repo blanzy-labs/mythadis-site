@@ -14,8 +14,9 @@
   <meta property="og:url" content="https://www.mythadis.com/">
   <meta property="og:image" content="https://www.mythadis.com/mythadis-social-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="labs.css?v=console-switches-20261219">
+  <link rel="stylesheet" href="labs.css?v=console-tuner-20261220">
   <script src="/labs/console-switches.js" defer></script>
+  <script src="/labs/console-tuner.js" defer></script>
 </head>
 <body>
   <div class="site">
@@ -26,13 +27,18 @@
     <h1 class="hero-sub hero-sub--commitment hero-sub--primary" id="hero-title">YOUR HOME. YOUR PRIVACY. OUR RESPONSIBILITY.</h1>
     <span class="sticker">IN DEVELOPMENT</span>
     <a class="cta" href="#mission-console"><span>EXPLORE THE SYSTEM</span><span class="arrow" aria-hidden="true">▶</span></a>
-  </div><div class="console-stage" id="mission-console"><div class="mission-console mission-console--labs" role="group" aria-label="Interactive Mythadis mission-control screens: Before You Buy, Home Defense Force and Ground Control."><div class="console-shell"><div class="console-screenbank"><div class="console-screenrow top-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/before-you-buy/" aria-label="Explore Before You Buy"><strong class="crt-title crt-title--before-you-buy">BEFORE<br>YOU BUY</strong></a></div><div class="crt "><div class="crt-glass"><div class="colorbars" aria-label="Colour test pattern and PLEASE STAND BY"><i></i><i></i><i></i><i></i><i></i><strong>PLEASE STAND BY</strong></div></div></div></div><div class="console-screenrow bottom-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/hdf/" aria-label="Explore Home Defense Force"><strong class="crt-title">HDF</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/ground-control/" aria-label="Explore Ground Control"><strong class="crt-title">GROUND<br>CONTROL</strong></a></div></div></div><div class="controls" role="group" aria-label="Three independent console light switches">
+  </div><div class="console-stage" id="mission-console"><div class="mission-console mission-console--labs" role="group" aria-label="Interactive Mythadis mission-control screens: Before You Buy, Home Defense Force and Ground Control."><div class="console-shell"><div class="console-screenbank"><div class="console-screenrow top-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/before-you-buy/" aria-label="Explore Before You Buy"><strong class="crt-title crt-title--before-you-buy">BEFORE<br>YOU BUY</strong></a></div><div class="crt "><div class="crt-glass"><div class="colorbars" aria-label="Colour test pattern and PLEASE STAND BY"><i></i><i></i><i></i><i></i><i></i><strong>PLEASE STAND BY</strong></div></div></div></div><div class="console-screenrow bottom-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/hdf/" aria-label="Explore Home Defense Force"><strong class="crt-title">HDF</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/ground-control/" aria-label="Explore Ground Control"><strong class="crt-title">GROUND<br>CONTROL</strong></a></div></div></div><div class="controls" role="group" aria-label="Mission-control light switches and channel tuner">
   <div class="lamp-cluster" aria-hidden="true">
     <i class="amber-lamp console-lamp" data-light="green" data-lit="false"></i>
     <i class="amber-lamp console-lamp" data-light="amber" data-lit="false"></i>
     <i class="amber-lamp console-lamp" data-light="red" data-lit="false"></i>
   </div>
-  <div class="knob-cluster" aria-hidden="true"><i class="knob"></i><i class="knob"></i><i class="knob"></i></div>
+  <div class="knob-cluster console-tuner-group" role="group" aria-label="Channel tuner">
+    <i class="knob" aria-hidden="true"></i>
+    <button class="knob console-tuner" type="button" aria-label="Tune to next channel" aria-describedby="console-tuner-status" title="Tune to next channel"></button>
+    <i class="knob" aria-hidden="true"></i>
+    <output id="console-tuner-status" class="console-tuner-status" aria-live="polite" aria-atomic="true">CH 01 · BEFORE YOU BUY</output>
+  </div>
   <div class="switch-cluster">
     <button class="toggle console-toggle" type="button" data-switch="green" aria-label="Green console lights" aria-pressed="false"></button>
     <button class="toggle console-toggle" type="button" data-switch="amber" aria-label="Amber console lights" aria-pressed="false"></button>

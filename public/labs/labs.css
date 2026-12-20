@@ -415,7 +415,7 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
   padding:2px 6px;
   border:1px solid #c09a61;
   border-radius:3px;
-  font:900 9px/1.12 'Courier New',monospace;
+  font:900 10px/1.12 'Courier New',monospace;
   letter-spacing:0;
   text-align:center;
   text-transform:uppercase;
@@ -444,10 +444,11 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--green);outline-offs
 }
 @media(max-width:480px){
   .mission-console--labs .controls{min-height:70px}
+  .mission-console--labs .console-tuner{min-width:27px;min-height:27px}
   .mission-console--labs .console-tuner-status{
     top:calc(100% + 3px);
     max-width:118px;
-    font-size:8px;
+    font-size:9px;
     padding:1px 3px;
   }
 }

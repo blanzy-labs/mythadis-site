@@ -1,0 +1,22 @@
+name: Verify dependency patches on isolated branch
+on:
+  push:
+    branches: ['security/clear-moderate-low-2026-12-20']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review every dependency advisory
+        run: pnpm audit --audit-level low

@@ -10,3 +10,5 @@ overrides:
   js-yaml: 4.3.1
   nanoid: 3.3.18
   postcss: 8.5.23
+  # Pin the patched version on the Astro 7.2.x / Vite 8.1.x branch.
+  vite: 8.1.7

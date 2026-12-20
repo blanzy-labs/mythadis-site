@@ -6,9 +6,12 @@ allowBuilds:
   sharp: true
 
 overrides:
-  fast-uri: 3.1.5
+  fast-uri: 3.1.7
   js-yaml: 4.3.1
   nanoid: 3.3.18
   postcss: 8.5.23
   # Pin the patched version on the Astro 7.2.x / Vite 8.1.x branch.
   vite: 8.1.7
+  # Patched transitive dependencies for the 13 high-severity advisories.
+  undici: 8.12.2
+  source-map-js: 1.2.2

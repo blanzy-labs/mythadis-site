@@ -21,7 +21,7 @@ functions/api/claims.ts explicitly sets no-store, anti-framing, privacy/referrer
 ### Supply chain and CI
 - .github/dependabot.yml requests weekly version-update PRs for pnpm/npm and GitHub Actions. No automated merge is enabled.
 - The existing CI job now uses current Node 22.x rather than a fixed older patch, and runs an initial high/critical dependency advisory scan.
-- The audit now FAILS the CI job on critical advisories (`pnpm audit --audit-level critical`). The separate high-severity audit remains NON-BLOCKING until those findings are triaged. A green build does not mean all vulnerabilities are resolved.
+- The audit now FAILS CI for both critical and high-severity advisories (`pnpm audit --audit-level critical` and `pnpm audit --audit-level high`). The remaining moderate and low advisories are reported for later triage; green checks still do not imply zero vulnerabilities.
 - tests/site-security.test.mjs checks the browser policies, function response headers and Dependabot configuration.
 
 ## Initial dependency audit — 20 December 2026
@@ -32,7 +32,7 @@ The first audit of the original frozen lockfile reported **62 advisories: 2 crit
 - Vite critical advisory **GHSA-p4f5-76q4-ffq7**: exposed development-server code execution; vulnerable Vite 8.0.0–8.1.6, patched 8.1.7. Vite development servers are not Cloudflare Pages' production runtime, but developer machine exposure matters.
 - Other high advisories are reported in transitive dependencies including fast-uri, undici, zod, sharp, smol-toml, svgo and source-map-js; individual use and patches must be verified.
 - A separate build-tool warning reported **pnpm 11.12.0 as broken/deprecated**. This release updates the repository and CI to pnpm 11.13.1 (the fixed 11.x release) without changing the existing lockfile.
-- **Next remediation:** address the remaining high-severity dependency advisories through reviewable changes and rerun `pnpm audit --audit-level high` until the high category is clear. A green build is not sufficient evidence of zero residual vulnerabilities.
+- **Next remediation:** following the subsequent high-advisory update, the audit reports no high/critical findings. Review the remaining moderate and low findings; a green build is not sufficient evidence of zero residual vulnerabilities.
 - Do not expose `astro dev --host 0.0.0.0` or similar dev servers to untrusted networks during this period.
 
 ## Critical-advisory remediation — 20 December 2026
@@ -44,11 +44,26 @@ The dependency lockfile was regenerated using pnpm 11.13.1 on an isolated GitHub
 - **Vite:** resolved to **8.1.7**, the patched release for GHSA-p4f5-76q4-ffq7 on the 8.1.x branch.
 - **Audit verification:** `pnpm audit --audit-level critical` exited successfully with **zero critical advisories**. The report now shows **34 remaining: 13 high, 16 moderate and 5 low** (previously 62 total, including two critical).
 - Astro type-check, production build and all 66 pre-existing automated tests passed on the regenerated dependency graph.
-- The CI workflow now rejects any future critical advisories automatically; remaining high advisories continue to be reported without failing CI until separately remediated.
+- The CI workflow was initially configured to reject critical advisories. The subsequent high-advisory remediation also makes high-severity audit findings blocking.
 - `tests/critical-dependencies.test.mjs` asserts the patched versions and presence of the blocking audit gate. These checks complement, rather than replace, a live registry vulnerability audit.
 - This is dependency remediation, NOT a penetration test and not proof of no compromise; the live static website remains separate from the dev-server-specific Vite attack condition.
 
-**Follow-up:** Triage 13 remaining high-severity findings. Reassess the pinned Vite override whenever updating Astro/Vite so that it does not unnecessarily prevent future security patches. Do not expose local dev/preview servers to untrusted networks.
+**Follow-up:** The 13 high-severity advisories were cleared in the subsequent remediation recorded below. Reassess pinned overrides whenever updating Astro/Vite and its transitive dependencies so that they do not prevent future security patches. Do not expose local dev/preview servers to untrusted networks.
+
+## High-advisory remediation — 20 December 2026
+
+The frozen lockfile was regenerated using pnpm 11.13.1 on an isolated GitHub Actions runner. Every remaining high-severity finding traced to one of three transitive dependencies. The parent packages are Astro (unifont/undici and Vite plugin/source-map-js) and the Astro check/language-server toolchain (fast-uri).
+
+- **fast-uri**: 3.1.5 → **3.1.7**, resolving five high advisories. Existing root pnpm override was the reason the vulnerable version persisted.
+- **undici**: 8.10.0 → **8.12.2**, resolving seven high advisories.
+- **source-map-js**: 1.2.1 → **1.2.2**, resolving one high advisory.
+- Original critical fixes remain locked: **Astro 7.5.2**, **Vite 8.1.7**.
+- **Verified registry audit:** `pnpm audit --audit-level high` completed successfully with **zero high and zero critical**. Only **9 lower-severity advisories remain: 7 moderate, 2 low**. Initial audit: 62 total (2 critical, 24 high, 27 moderate, 9 low). After first remediation: 34 (13 high, 16 moderate, 5 low).
+- Astro checks, production build and **69 previously established tests** passed after the three package updates on the isolated builder.
+- A high-severity advisory is now a **blocking CI failure** (the critical-severity gate remains explicitly configured). New `tests/high-dependencies.test.mjs` verifies patched minimum versions and CI policy; the live audit remains authoritative for new advisories.
+- Temporary branch-only lockfile-generation workflow was removed before merge.
+
+**Follow-up:** Triage and prioritise the 7 moderate and 2 low findings before tightening audit thresholds further. Review explicit package overrides during routine patch upgrades, avoiding needless version freezes.
 
 ## Live verification checklist
 - [ ] Confirm Cloudflare production deploy and GitHub quality job succeeded.

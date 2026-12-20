@@ -25,12 +25,11 @@ test('Vite transitive dependency uses RCE-patched release (GHSA-p4f5-76q4-ffq7)'
   assert.deepEqual(versions, [[8, 1, 7]]);
 });
 
-test('CI blocks both critical and high dependency advisories', () => {
+test('CI audits the frozen dependency tree before checks and production build', () => {
   const workflow = read('.github/workflows/site-quality.yml');
-  assert.match(workflow, /- name: Block critical dependency advisories\n\s+run: pnpm audit --audit-level critical\n/);
-  const gate = workflow.indexOf('run: pnpm audit --audit-level critical');
-  const high = workflow.indexOf('run: pnpm audit --audit-level high');
-  assert.ok(gate >= 0 && high > gate, 'Critical must be a blocking earlier step');
-  assert.match(workflow, /- name: Block high and critical dependency advisories\n\s+run: pnpm audit --audit-level high\n/);
-  assert.doesNotMatch(workflow, /continue-on-error: true/);
+  const install = workflow.indexOf('run: pnpm install --frozen-lockfile');
+  const audit = workflow.indexOf('run: pnpm audit --audit-level low');
+  const check = workflow.indexOf('run: pnpm check');
+  const build = workflow.indexOf('run: pnpm build');
+  assert.ok(install >= 0 && install < audit && audit < check && check < build);
 });

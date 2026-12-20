@@ -24,10 +24,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Block critical dependency advisories
-        run: pnpm audit --audit-level critical
-      - name: Block high and critical dependency advisories
-        run: pnpm audit --audit-level high
+      - name: Block low, moderate, high and critical dependency advisories
+        run: pnpm audit --audit-level low
       - name: Astro type and component checks
         run: pnpm check
       - name: Astro production build

@@ -21,19 +21,34 @@ functions/api/claims.ts explicitly sets no-store, anti-framing, privacy/referrer
 ### Supply chain and CI
 - .github/dependabot.yml requests weekly version-update PRs for pnpm/npm and GitHub Actions. No automated merge is enabled.
 - The existing CI job now uses current Node 22.x rather than a fixed older patch, and runs an initial high/critical dependency advisory scan.
-- The audit step is intentionally NON-BLOCKING while alerts are reviewed. A green build does not mean there are no vulnerable dependencies. Review audit warnings and prioritise fixes; convert the scan into a hard gate once findings are resolved.
+- The audit now FAILS the CI job on critical advisories (`pnpm audit --audit-level critical`). The separate high-severity audit remains NON-BLOCKING until those findings are triaged. A green build does not mean all vulnerabilities are resolved.
 - tests/site-security.test.mjs checks the browser policies, function response headers and Dependabot configuration.
 
 ## Initial dependency audit — 20 December 2026
 
-The first audit of the existing frozen lockfile reported **62 advisories: 2 critical, 24 high, 27 moderate and 9 low**. This is a material follow-up, not a clean dependency result. The audit step remains non-blocking to deploy the independent header protection, but all critical/high findings require a tracked remediation and subsequent clean audit.
+The first audit of the original frozen lockfile reported **62 advisories: 2 critical, 24 high, 27 moderate and 9 low**. These figures are historical (before the critical-advisory remediation). See the updated results below.
 
 - Astro critical advisory **GHSA-26w7-cxv4-gfx2**: AVIF optimisation RCE when processing attacker-controlled images; affected Astro < 7.2.8, patched 7.2.8. The site uses build-time Astro static generation. There is no indication this specific condition is exploitable through the public pages without a path for adversaries to supply an AVIF image to the build.
 - Vite critical advisory **GHSA-p4f5-76q4-ffq7**: exposed development-server code execution; vulnerable Vite 8.0.0–8.1.6, patched 8.1.7. Vite development servers are not Cloudflare Pages' production runtime, but developer machine exposure matters.
 - Other high advisories are reported in transitive dependencies including fast-uri, undici, zod, sharp, smol-toml, svgo and source-map-js; individual use and patches must be verified.
 - A separate build-tool warning reported **pnpm 11.12.0 as broken/deprecated**. This release updates the repository and CI to pnpm 11.13.1 (the fixed 11.x release) without changing the existing lockfile.
-- **Next remediation:** use Dependabot's reviewable update PRs to refresh the lockfile and direct Astro dependency; prioritise the critical patches and rerun `pnpm audit --audit-level high` until the high/critical categories are clear. A green build is not sufficient evidence of vulnerability remediation.
+- **Next remediation:** address the remaining high-severity dependency advisories through reviewable changes and rerun `pnpm audit --audit-level high` until the high category is clear. A green build is not sufficient evidence of zero residual vulnerabilities.
 - Do not expose `astro dev --host 0.0.0.0` or similar dev servers to untrusted networks during this period.
+
+## Critical-advisory remediation — 20 December 2026
+
+The dependency lockfile was regenerated using pnpm 11.13.1 on an isolated GitHub Actions runner, with the direct Astro requirement updated from `^7.2.3` to `^7.2.8` and the transitive Vite package constrained to `8.1.7` through the root pnpm workspace overrides.
+
+- **Astro:** resolved to **7.5.2**, which is newer than the 7.2.8 fix for GHSA-26w7-cxv4-gfx2.
+- **Sharp:** now **0.35.6**, exceeding the Sharp 0.35.4 minimum used by Astro's AVIF image-optimisation fix.
+- **Vite:** resolved to **8.1.7**, the patched release for GHSA-p4f5-76q4-ffq7 on the 8.1.x branch.
+- **Audit verification:** `pnpm audit --audit-level critical` exited successfully with **zero critical advisories**. The report now shows **34 remaining: 13 high, 16 moderate and 5 low** (previously 62 total, including two critical).
+- Astro type-check, production build and all 66 pre-existing automated tests passed on the regenerated dependency graph.
+- The CI workflow now rejects any future critical advisories automatically; remaining high advisories continue to be reported without failing CI until separately remediated.
+- `tests/critical-dependencies.test.mjs` asserts the patched versions and presence of the blocking audit gate. These checks complement, rather than replace, a live registry vulnerability audit.
+- This is dependency remediation, NOT a penetration test and not proof of no compromise; the live static website remains separate from the dev-server-specific Vite attack condition.
+
+**Follow-up:** Triage 13 remaining high-severity findings. Reassess the pinned Vite override whenever updating Astro/Vite so that it does not unnecessarily prevent future security patches. Do not expose local dev/preview servers to untrusted networks.
 
 ## Live verification checklist
 - [ ] Confirm Cloudflare production deploy and GitHub quality job succeeded.

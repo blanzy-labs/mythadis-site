@@ -18,5 +18,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Review every dependency advisory
+      - name: Check parent version ranges in the package registry
+        run: |
+          for dep in svgo@4.1.0 svgo@latest css-select@6 css-select@latest css-what@8.1.0 fast-uri@3.1.9 semver@7.8.6; do
+            echo "Inspecting $dep"
+            npm view "$dep" version dependencies engines type exports --json
+          done
+      - name: Resolve patched versions with pnpm
+        run: |
+          sed -i 's/^  fast-uri: 3.1.7$/  fast-uri: 3.1.9/' pnpm-workspace.yaml
+          printf '  "css-what@<8.1.0": 8.1.0\n  "semver@>=7.0.0 <7.8.6": 7.8.6\n' >> pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile --lockfile-only --ignore-scripts
+          git diff --stat
+          echo BEGIN_PATCH
+          git diff -- pnpm-workspace.yaml pnpm-lock.yaml | base64 -w 110
+          echo END_PATCH
+          git hash-object pnpm-lock.yaml pnpm-workspace.yaml
+      - name: Check all severity levels
         run: pnpm audit --audit-level low
+      - name: Validate frozen install and site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm build

@@ -28,7 +28,11 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           const lock = fs.readFileSync('pnpm-lock.yaml', 'utf8');
-          if (!/^\s{2}astro@7\.2\.8:/m.test(lock)) throw Error('Astro is not locked at patched 7.2.8');
+          const astroVersions = [...lock.matchAll(/^\s{2}astro@(\d+)\.(\d+)\.(\d+):/gm)].map(m => m.slice(1).map(Number));
+          if (astroVersions.length !== 1 || astroVersions.some(([major, minor, patch]) => major < 7 || (major === 7 && (minor < 2 || (minor === 2 && patch < 8))))) {
+            throw Error('Astro is not locked at a patched version >=7.2.8');
+          }
+          console.log('Resolved Astro version:', astroVersions[0].join('.'));
           if (!/^\s{2}vite@8\.1\.7:/m.test(lock)) throw Error('Vite is not locked at patched 8.1.7');
           if (/^\s{2}astro@7\.2\.[0-7]:/m.test(lock)) throw Error('Vulnerable Astro remains in lockfile');
           if (/^\s{2}vite@8\.1\.[0-6]:/m.test(lock)) throw Error('Vulnerable Vite remains in lockfile');

@@ -122,7 +122,9 @@
 
 /* Compact phone widths: keep full words inside the declaration frame. */
 @media(max-width:370px){
-  .about-declaration .poster-heading{transform:none;overflow-wrap:normal;word-break:normal}
+  .about-declaration .poster-heading{transform:none;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
   .about-declaration__hero.labs-about__hero h1{font-size:clamp(29px,10.2vw,37px);line-height:1.04;max-width:100%}
   .about-declaration__intelligence h2{font-size:clamp(26px,8.4vw,31px);line-height:1.08;max-width:100%}
+  .about-declaration .about-declaration__mission-headline,.about-declaration .about-declaration__closing h2{font-size:clamp(24px,7.5vw,28px);line-height:1.12;max-width:100%}
+  .about-declaration__section-body{min-width:0}
 }

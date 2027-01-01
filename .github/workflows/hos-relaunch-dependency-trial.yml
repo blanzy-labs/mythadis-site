@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - name: Trial patched domutils on disposable runner
         run: |
-          printf '\n  "domutils@<4.0.3": 4.0.3\n' >> pnpm-workspace.yaml
+          printf '\n  "domutils@<4.0.3": 4.1.2\n' >> pnpm-workspace.yaml
           pnpm install --no-frozen-lockfile
           echo 'LOCK_DIFF_BEGIN'
           git diff -- pnpm-workspace.yaml pnpm-lock.yaml

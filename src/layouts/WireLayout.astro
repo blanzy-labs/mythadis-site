@@ -14,8 +14,15 @@ const {
 } = Astro.props;
 const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
 const socialImage = "https://www.mythadis.com/mythadis-social-card.png";
-const isWire = canonicalPath.startsWith("/wire/");
-const isAbout = canonicalPath === "/about/";
+const nav = [
+  { href: "/", label: "HOME" },
+  { href: "/hos/", label: "HOS" },
+  { href: "/wire/", label: "THE WIRE" },
+  { href: "/before-you-buy/", label: "BEFORE YOU BUY" },
+  { href: "/lab/", label: "THE LAB" },
+  { href: "/about/", label: "ABOUT" },
+];
+const isActive = (href: string) => href === "/" ? canonicalPath === "/" : canonicalPath.startsWith(href);
 const publicationDate = incident?.publishedAt;
 const editorialUpdatedDate = incident?.editorialUpdatedAt ?? publicationDate;
 const structuredData = incident ? JSON.stringify({
@@ -52,7 +59,7 @@ const structuredData = incident ? JSON.stringify({
   <meta property="og:image:secure_url" content={socialImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mythadis Labs — Cybersecurity, research and original reporting" />
+  <meta property="og:image:alt" content="Mythadis Labs — Household intelligence, research and consumer reporting" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title + " | MYTHADIS LABS"} />
   <meta name="twitter:description" content={description} />
@@ -64,20 +71,15 @@ const structuredData = incident ? JSON.stringify({
   <link rel="stylesheet" href="/labs/labs.css?v=consistency-20261219" />
   <link rel="stylesheet" href="/wire/wire.css" />
   <link rel="stylesheet" href="/wire/completion.css" />
+  <link rel="stylesheet" href="/relaunch.css" />
 </head>
 <body>
   <div class="site wire-site">
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="masthead">
+    <header class="masthead relaunch-masthead">
       <a class="wordmark" href="/" aria-label="Mythadis Labs homepage">MYTHADIS LABS</a>
-      <div class="stripes" aria-hidden="true"><span></span><span></span></div>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/">HOME</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/before-you-buy/" aria-current={canonicalPath === "/before-you-buy/" ? "page" : undefined}>BEFORE YOU BUY</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/wire/" aria-current={isWire ? "page" : undefined}>THE WIRE</a><span class="sep" aria-hidden="true">/</span>
-        <a href="/about/" aria-current={isAbout ? "page" : undefined}>ABOUT</a>
+      <nav class="nav relaunch-nav" aria-label="Main navigation">
+        {nav.map(item => <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>

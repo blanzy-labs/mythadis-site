@@ -7,6 +7,8 @@ test('homepage has direct, server-rendered links to all primary content', () => 
   const home = read('src/pages/index.astro');
   for (const href of ['/hos/', '/wire/', '/before-you-buy/', '/lab/', '/about/']) assert.ok(home.includes('href="' + href + '"'), href);
   assert.doesNotMatch(home, /console-switches\.js|console-tuner\.js/);
+  assert.match(home, /<p class="rl-eyebrow rl-kicker">Household intelligence<\/p>/);
+  assert.doesNotMatch(home, /Household intelligence · In development/i);
   assert.match(home, /not yet available to purchase/);
 });
 

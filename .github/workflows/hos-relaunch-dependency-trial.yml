@@ -1,0 +1,38 @@
+name: HOS relaunch dependency remediation trial
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  trial:
+    if: github.head_ref == 'rebuild/hos-relaunch-2027' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Trial patched domutils on disposable runner
+        run: |
+          printf '\n  "domutils@<4.0.3": 4.0.3\n' >> pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+          echo 'LOCK_DIFF_BEGIN'
+          git diff -- pnpm-workspace.yaml pnpm-lock.yaml
+          echo 'LOCK_DIFF_END'
+      - name: Audit using existing full severity threshold
+        run: pnpm audit --audit-level low
+      - name: Astro checks
+        run: pnpm check
+      - name: Production build
+        run: pnpm build
+      - name: Regression tests
+        run: node --experimental-strip-types --test tests/*.test.mjs
+      - name: SVG selector compatibility smoke
+        run: |
+          node --input-type=module -e 'import {createRequire} from "node:module"; const req=createRequire(import.meta.url); const astroReq=createRequire(req.resolve("astro/package.json")); const {optimize}=astroReq("svgo"); const output=optimize("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><style>.mark{fill:red}</style><rect class=\"mark\" width=\"10\" height=\"10\"/></svg>"); if (!output.data || !output.data.includes("<svg")) throw new Error("SVG optimise failed"); console.log(output.data);'

@@ -9,7 +9,7 @@ import { productionOrigin } from "../data/site";
 export const GET: APIRoute = () => {
   const availableFilms = publishedFilms(films);
   const routes = [
-    "/", "/about/", "/privacy/", "/before-you-buy/", "/wire/", "/wire/editorial/",
+    "/", "/hos/", "/lab/", "/about/", "/privacy/", "/before-you-buy/", "/before-you-buy/check-an-online-shop/", "/wire/", "/wire/editorial/",
     "/labs/hdf/", "/labs/ground-control/",
     ...(availableFilms.length ? ["/watch/", ...availableFilms.map(filmHref)] : []),
     ...wireIncidents.map(incident => "/wire/" + incident.slug + "/"),

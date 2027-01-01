@@ -4,7 +4,10 @@ Date: 1 January 2027. Founder-approved direction: HOS flagship, HDF and Ground C
 - Shared HOS-first public navigation and static Astro pages; retro mission-control palette and installed mission insignia preserved.
 - New home, /hos/, /lab/, expanded /before-you-buy/ and /wire/, plus a first general educational shopping guide. About mission updated without altering the ten existing commitments.
 - Existing Wire source data, incident routes, video links, privacy page and corrections process retained; editorial scope expanded. Previous interactive console preserved at noindex /labs/; HDF/GC URLs retained as component pages.
-- Sitemap updated. No new dependencies, third-party scripts, tracking pixels, forms, Pages Functions, secret values or Cloudflare security changes. No change to legacy Final Frontier launchReady gate.
+- Sitemap updated. No new direct dependencies, third-party scripts, tracking pixels, forms, Pages Functions, secret values or Cloudflare security changes. No change to legacy Final Frontier launchReady gate.
+## Validation evidence (1 January 2027)
+- Cloudflare branch preview deployed successfully; desktop homepage and main navigation inspected. Mobile/keyboard and preview noindex checks remain.
+- 17 targeted tests passed locally. The initial CI audit found six advisories (two high, four moderate) in the pre-existing Astro/SVGO/CSS-select domutils tree. The isolated [remediation trial](https://github.com/blanzy-labs/mythadis-site/actions/runs/53135363168) passed the full low-threshold audit, Astro check, production build, all 75 tests, and an SVG optimisation smoke test using published domutils 4.1.2. The exact generated lockfile and override were applied; verify normal CI at final head. No audit threshold or security gate changed. The temporary trial workflow was removed.
 ## Review gates (before main merge)
 - [ ] Frozen pnpm install, full low-threshold dependency audit, Astro check, static build, all Node tests; review actual CI evidence.
 - [ ] Verify desktop/mobile (1440, 820, 390, 320 widths), keyboard focus, touch targets, no overflow, one H1, linked public pages, canonical and sitemap, existing case/report/creative archive links.

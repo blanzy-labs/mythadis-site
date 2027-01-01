@@ -1,0 +1,23 @@
+---
+import WireLayout from "../layouts/WireLayout.astro";
+const capabilities = [
+  { title: "Household awareness", detail: "Explore how sensors can describe temperature, humidity, air quality, water leaks and other conditions in the home." },
+  { title: "Physical safety and context", detail: "Investigate occupancy, motion and access signals with permission, clear boundaries and restraint." },
+  { title: "Cyber defence · HDF", detail: "Build on device discovery and behavioural understanding to research proportionate responses to network threats.", href: "/labs/hdf/" },
+  { title: "Trustworthy updates · Ground Control", detail: "Research the testing, verification and controlled delivery of approved software updates.", href: "/labs/ground-control/" },
+  { title: "Before You Buy", detail: "Explore how to assess retailer, product, support and privacy risks before bringing technology into the home.", href: "/before-you-buy/" },
+  { title: "Household organisation", detail: "Investigate useful household context such as inventories and the relationships between devices, spaces and daily routines." },
+];
+---
+<WireLayout title="HOS — The Home Operating System" description="Explore the vision, design principles and research scope of the Mythadis Home Operating System. HOS is under development, not available for purchase." canonicalPath="/hos/">
+  <article class="rl">
+    <section class="rl-section rl-hero">
+      <div><p class="rl-eyebrow rl-kicker">Home Operating System · Research and development</p><h1 class="rl-h1">A HOME THAT <span class="rl-accent">UNDERSTANDS.</span></h1><p class="rl-lede">HOS is our vision for a coherent intelligence layer for the household — designed to connect physical and digital awareness and help people make better decisions.</p><div class="rl-btns"><a class="rl-btn rl-btn--gold" href="/lab/">Follow the build →</a><a class="rl-btn rl-btn--line" href="#capabilities">Explore the vision</a></div></div>
+      <div class="rl-console"><div class="rl-console__head"><span>MYTHADIS LABS / HOS</span><img src="/labs/mythadis-mission.webp" width="50" height="50" alt="Mythadis mission insignia" /></div><div class="rl-monitor"><small>Proposed household intelligence layer</small><strong>HOS</strong><p>Observe → understand → assist</p></div><div class="rl-console__foot"><span>Illustrative concept · not live system data</span><span class="rl-status-lights" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+    </section>
+    <section class="rl-section rl-split"><div><p class="rl-eyebrow">Why HOS?</p><h2 class="rl-h2">BEYOND <span class="rl-accent">AUTOMATION.</span></h2></div><div><p class="rl-lede">A conventional smart home can follow a rule. Our aim is to research how the home could interpret the context behind that rule, understand uncertainty and assist responsibly.</p><p>HOS is not a replacement for human judgement or certified safety systems. We intend to preserve human control and require validation before making claims about protective or automated functions.</p></div></section>
+    <section class="rl-section" id="capabilities"><p class="rl-eyebrow">Research scope · planned capabilities</p><h2 class="rl-h2">ONE SYSTEM. <span class="rl-accent">MANY QUESTIONS.</span></h2><div class="rl-grid">{capabilities.map(item => <article class="rl-card"><h3>{item.title}</h3><p>{item.detail}</p>{item.href && <a class="rl-card-end" href={item.href}>Learn more →</a>}</article>)}</div></section>
+    <section class="rl-section rl-split"><div><h2 class="rl-h2">ENGINEERED WITH <span class="rl-accent">RESTRAINT.</span></h2><p class="rl-lede">We believe technology should earn a place in the home through demonstrable value and respect for privacy.</p></div><ul class="rl-steps"><li><strong>Local-first design</strong>Prioritise household control and minimise unnecessary data collection.</li><li><strong>Wireless-first sensing</strong>Explore interoperable sensing without requiring a fully rewired home.</li><li><strong>Lightweight foundations</strong>Research a Rust-first implementation with measurable resource budgets.</li><li><strong>Evidence before claims</strong>Validate in the lab, document limitations and keep people responsible for consequential decisions.</li></ul></section>
+    <section class="rl-section rl-mission"><img src="/labs/mythadis-mission.webp" width="110" height="110" alt="" loading="lazy" /><div><h2 class="rl-h2">HOS IS IN DEVELOPMENT.</h2><p>No product launch date, price, pre-order or guaranteed capability is being advertised. Follow the engineering journal for research progress.</p><p><a class="rl-textlink" href="/lab/">Visit the Lab →</a></p></div></section>
+  </article>
+</WireLayout>

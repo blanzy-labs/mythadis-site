@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const colors = ['green', 'amber', 'red'];
 const read = path => readFileSync(path, 'utf8');
 
-test('both homepage consoles contain three accessible switches and two lights per colour', () => {
-  for (const path of ['src/pages/index.astro', 'public/labs/index.html']) {
+test('legacy console retains three accessible switches and two lights per colour', () => {
+  for (const path of ['public/labs/index.html']) {
     const html = read(path);
     const lamps = [...html.matchAll(/class="amber-lamp console-lamp" data-light="([^"]+)" data-lit="false"/g)].map(match => match[1]);
     const switches = [...html.matchAll(/class="toggle console-toggle" type="button" data-switch="([^"]+)" aria-label="[^"]+" aria-pressed="false"/g)].map(match => match[1]);

@@ -1,83 +1,11 @@
 ---
 import WireLayout from "../layouts/WireLayout.astro";
-import "../styles/before-you-buy.css";
 ---
-<WireLayout
-  title="Before You Buy — Mythadis Labs"
-  description="Before You Buy is a Mythadis Labs concept in development to help people understand the security, privacy and support trade-offs of connected devices before bringing them home."
-  canonicalPath="/before-you-buy/"
->
-  <article class="before-buy">
-    <header class="before-buy__hero" aria-labelledby="before-buy-title">
-      <div class="before-buy__hero-copy">
-        <p class="wire-eyebrow">MYTHADIS LABS // HOME DEVICE INTELLIGENCE</p>
-        <h1 class="poster-heading" id="before-buy-title">BEFORE <span>YOU BUY.</span></h1>
-        <p class="before-buy__standfirst">THE RIGHT TIME TO ASK ABOUT SECURITY IS <strong>BEFORE A DEVICE JOINS YOUR HOME.</strong></p>
-        <p class="before-buy__intro">Buying a connected device shouldn't require a degree in cybersecurity. Yet a camera, router, television or smart appliance can bring years of security and privacy decisions into your home.</p>
-        <span class="before-buy__status">IN DEVELOPMENT // NOT YET A LIVE SERVICE</span>
-      </div>
-      <aside class="before-buy__display" aria-label="Before You Buy concept display">
-        <div class="before-buy__display-frame">
-          <div class="before-buy__display-inner">
-            <p>MYTHADIS // DEVICE DESK</p>
-            <strong>KNOW BEFORE<br />YOU CONNECT.</strong>
-            <span>UPDATES <i aria-hidden="true">/</i> PRIVACY <i aria-hidden="true">/</i> SUPPORT</span>
-          </div>
-        </div>
-        <p class="before-buy__display-caption">CONCEPT DISPLAY · NOT A LIVE DEVICE SCAN</p>
-      </aside>
-    </header>
-
-    <section class="before-buy__statement" aria-labelledby="before-buy-statement">
-      <p class="wire-eyebrow">THE IDEA</p>
-      <h2 class="poster-heading" id="before-buy-statement">A BETTER QUESTION THAN <em>“WILL IT WORK?”</em></h2>
-      <p>We want to help households ask whether a device deserves a place in their lives: who maintains it, what it depends on, how it handles information, and what happens when something goes wrong.</p>
-    </section>
-
-    <section class="before-buy__questions" aria-labelledby="before-buy-questions">
-      <div class="before-buy__section-head">
-        <p class="wire-eyebrow">WHAT WE ARE EXPLORING</p>
-        <h2 class="poster-heading" id="before-buy-questions">THREE THINGS TO <em>KNOW FIRST.</em></h2>
-      </div>
-      <div class="before-buy__question-grid">
-        <article>
-          <span class="before-buy__number">01</span>
-          <h3>WHO KEEPS IT SECURE?</h3>
-          <p>How does the manufacturer handle software updates, known vulnerabilities and support over the lifetime of the product?</p>
-        </article>
-        <article>
-          <span class="before-buy__number">02</span>
-          <h3>WHAT DOES IT NEED TO KNOW?</h3>
-          <p>What information does it collect? Does it require a cloud account or remote access? What control does the household retain?</p>
-        </article>
-        <article>
-          <span class="before-buy__number">03</span>
-          <h3>WHAT HAPPENS WHEN THINGS FAIL?</h3>
-          <p>Can the device be recovered after an update problem? Will essential functions work if an online service goes away?</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="before-buy__approach" aria-labelledby="before-buy-approach">
-      <div>
-        <p class="wire-eyebrow">THE APPROACH</p>
-        <h2 class="poster-heading" id="before-buy-approach">LESS GUESSWORK. <em>MORE CONTEXT.</em></h2>
-      </div>
-      <div class="before-buy__approach-copy">
-        <p>Our objective is to translate meaningful device-security research into practical, understandable guidance before a purchase. Where technically feasible, we also want to explore how updates and potential failures could be evaluated before they affect a real household.</p>
-        <p>This work is exploratory. We are not currently providing tested product ratings, universal compatibility assessments, independent certifications or guaranteed security recommendations.</p>
-        <p>Before You Buy would complement, not replace, the defensive work planned for <a href="/labs/hdf/">Home Defense Force</a> and <a href="/labs/ground-control/">Ground Control</a>.</p>
-      </div>
-    </section>
-
-    <footer class="before-buy__close">
-      <p class="wire-eyebrow">OUR STANDARD</p>
-      <h2 class="poster-heading">YOUR HOME. YOUR PRIVACY. <em>OUR RESPONSIBILITY.</em></h2>
-      <p>Good protection should help people make informed decisions without demanding that they become security experts.</p>
-      <nav aria-label="Related Mythadis pages">
-        <a class="wire-btn" href="/about/#commitments">OUR COMMITMENTS <span aria-hidden="true">↗</span></a>
-        <a class="before-buy__back" href="/">BACK TO MISSION CONTROL <span aria-hidden="true">↗</span></a>
-      </nav>
-    </footer>
+<WireLayout title="Before You Buy — Consumer Intelligence" description="Practical consumer guidance about online retailers, connected products, privacy and support. Explore the planned Before You Buy capability in HOS." canonicalPath="/before-you-buy/">
+  <article class="rl">
+    <section class="rl-section rl-hero"><div><p class="rl-eyebrow rl-kicker">The Wire · Consumer desk</p><h1 class="rl-h1">BEFORE <span class="rl-accent">YOU BUY.</span></h1><p class="rl-lede">A bargain isn't always a good deal. Learn how to ask better questions about retailers, products, privacy, security and the years of support that follow a purchase.</p><div class="rl-btns"><a class="rl-btn rl-btn--gold" href="/before-you-buy/check-an-online-shop/">Read the first guide →</a><a class="rl-btn rl-btn--line" href="#hos-feature">The HOS concept</a></div></div><div class="rl-console"><div class="rl-console__head"><span>THE WIRE / CONSUMER DESK</span><img src="/labs/mythadis-mission.webp" width="50" height="50" alt="Mythadis mission insignia" /></div><div class="rl-monitor"><small>Before you commit</small><strong style="font-size:clamp(40px,7vw,84px)">KNOW<br />FIRST.</strong><p>Retailer · Product · Privacy · Support</p></div><div class="rl-console__foot"><span>Consumer guidance · not a live scanner</span></div></div></section>
+    <section class="rl-section"><p class="rl-eyebrow">Read now</p><h2 class="rl-h2">SHOP WITH <span class="rl-accent">CONTEXT.</span></h2><div class="rl-grid2"><article class="rl-card rl-card--gold"><h3>Five checks before buying from an unfamiliar online shop</h3><p>A practical checklist for looking at a seller, a deal and the evidence before checking out.</p><a class="rl-card-end" href="/before-you-buy/check-an-online-shop/">Read the guide →</a></article><article class="rl-card"><h3>Ask more of connected devices</h3><p>Look beyond purchase price: consider update support, what data the device collects, dependencies on cloud services and what happens if support ends.</p><a href="#hos-feature" class="rl-card-end">Explore our planned research →</a></article></div></section>
+    <section class="rl-section rl-split" id="hos-feature"><div><p class="rl-eyebrow">In development · HOS capability</p><h2 class="rl-h2">HELP <span class="rl-accent">BEFORE CHECKOUT.</span></h2><p class="rl-lede">We want to make purchasing risk assessment part of the future home operating system — at the point where it can be most useful.</p></div><ul class="rl-steps"><li><strong>While searching</strong>Explore how product and seller evidence could be considered alongside price.</li><li><strong>From an advertisement</strong>Research how someone could share an offer they see on a phone for assessment.</li><li><strong>Before purchasing</strong>Investigate how risks and uncertainties might be presented before a payment is made.</li></ul></section>
+    <section class="rl-section rl-footer-note"><h2 class="rl-h2">GUIDANCE, NOT GUARANTEES.</h2><p class="rl-lede">The editorial guides are available to read. The HOS capability is not yet a live service, product scanner, certification system or guarantee that a transaction is safe.</p><a class="rl-btn" href="/wire/">More from The Wire →</a></section>
   </article>
 </WireLayout>

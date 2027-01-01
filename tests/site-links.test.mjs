@@ -6,6 +6,7 @@ import { join, extname } from 'node:path';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const publicPaths = [
   '/', '/hos/', '/lab/', '/before-you-buy/', '/before-you-buy/check-an-online-shop/', '/labs/', '/labs/hdf/', '/labs/ground-control/',
+  '/before-you-buy/check-a-social-media-offer/', '/before-you-buy/connected-device-privacy/', '/before-you-buy/subscription-cost/', '/before-you-buy/repairability-and-support/',
   '/wire/', '/wire/editorial/', '/about/', '/privacy/', '/watch/',
 ];
 

@@ -1,6 +1,7 @@
 ---
 import WireLayout from "../../layouts/WireLayout.astro";
 import WireTV from "../../components/wire/WireTV.astro";
+import GuideCards from "../../components/consumer/GuideCards.astro";
 import IncidentCard from "../../components/wire/IncidentCard.astro";
 import { wireIncidents } from "../../data/wire";
 const orderedIncidents = [...wireIncidents].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -30,10 +31,8 @@ const featured = orderedIncidents.find(incident => incident.rumbleUrl);
     <p class="rl-eyebrow">Consumer desk</p>
     <h2 class="rl-h2" id="consumer-heading">BEFORE <span class="rl-accent">YOU BUY.</span></h2>
     <p class="rl-lede">Practical research and education to help people make better decisions about what they buy and bring into their homes.</p>
-    <div class="rl-grid2">
-      <article class="rl-card rl-card--gold"><h3>Five checks before buying from an unfamiliar online shop</h3><p>What to look for beyond the price: seller identity, offer details, independent evidence, payment terms and ongoing support.</p><a href="/before-you-buy/check-an-online-shop/">Read the practical guide →</a></article>
-      <article class="rl-card"><h3>Explore Before You Buy</h3><p>The public editorial desk today and a planned intelligence capability within HOS.</p><a href="/before-you-buy/">Open the consumer desk →</a></article>
-    </div>
+    <GuideCards limit={4} />
+    <div class="rl-btns"><a class="rl-btn rl-btn--gold" href="/before-you-buy/">All Before You Buy guides →</a></div>
   </section>
   <section id="incident-files" class="wire-reports" aria-labelledby="reports-title">
     <div class="wire-section-heading">

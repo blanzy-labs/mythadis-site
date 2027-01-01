@@ -1,5 +1,6 @@
 ---
 import type { WireIncident } from "../data/wire";
+import { publicBrand, publicSocialCard } from "../config/public-brand";
 interface Props {
   title: string;
   description: string;
@@ -13,7 +14,8 @@ const {
   incident, noindex = false,
 } = Astro.props;
 const canonical = new URL(canonicalPath, "https://www.mythadis.com").href;
-const socialImage = "https://www.mythadis.com/mythadis-social-card.png";
+const socialCard = publicSocialCard(canonicalPath);
+const socialImage = new URL(socialCard.path, "https://www.mythadis.com").href;
 const nav = [
   { href: "/", label: "HOME" },
   { href: "/hos/", label: "HOS" },
@@ -50,7 +52,7 @@ const structuredData = incident ? JSON.stringify({
   <title>{title} | MYTHADIS LABS</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta property="og:site_name" content="Mythadis Labs" />
+  <meta property="og:site_name" content={publicBrand.siteName} />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title + " | MYTHADIS LABS"} />
   <meta property="og:description" content={description} />
@@ -59,11 +61,12 @@ const structuredData = incident ? JSON.stringify({
   <meta property="og:image:secure_url" content={socialImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mythadis Labs — Household intelligence, research and consumer reporting" />
+  <meta property="og:image:alt" content={socialCard.alt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title + " | MYTHADIS LABS"} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content={socialCard.alt} />
   {publicationDate && <meta property="article:published_time" content={publicationDate} />}
   {editorialUpdatedDate && <meta property="article:modified_time" content={editorialUpdatedDate} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -77,14 +80,14 @@ const structuredData = incident ? JSON.stringify({
   <div class="site wire-site">
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="masthead relaunch-masthead">
-      <a class="wordmark" href="/" aria-label="Mythadis Labs homepage">MYTHADIS LABS</a>
+      <a class="wordmark" href="/" aria-label="Mythadis Labs homepage"><img class="brand-mark" src="/labs/mythadis-mission.webp" width="42" height="42" alt="" />{publicBrand.masthead}</a>
       <nav class="nav relaunch-nav" aria-label="Main navigation">
         {nav.map(item => <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wire-footer">
-      <span>© MYTHADIS LABS · MYTHADIS LIMITED, IRELAND · PRODUCTS IN DEVELOPMENT</span>
+      <span>© {publicBrand.masthead} · {publicBrand.company}</span>
       <nav aria-label="Footer links" class="wire-footer__links"><a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/wire/">THE WIRE</a></nav>
     </footer>
   </div>

@@ -19,14 +19,15 @@ test('planned HOS capabilities and published consumer guidance are separate', ()
   assert.match(hos, /\/labs\/hdf\//);
   assert.match(hos, /\/labs\/ground-control\//);
   assert.match(byb, /not yet a live service/);
-  assert.match(byb, /href="\/before-you-buy\/check-an-online-shop\/"/);
+  assert.match(byb, /<GuideCards/);
+  assert.match(read("src/components/consumer/GuideCards.astro"), /check-an-online-shop/);
   assert.match(lab, /not completed experimental results/);
   for (const s of [hos, byb, lab]) assert.doesNotMatch(s, /<form|<input/);
 });
 
 test('consumer guide is accessible from The Wire and present in sitemap', () => {
   assert.match(read('src/pages/wire/index.astro'), /id="consumer-desk"/);
-  assert.match(read('src/pages/wire/index.astro'), /href="\/before-you-buy\/check-an-online-shop\/"/);
+  assert.match(read('src/pages/wire/index.astro'), /<GuideCards/);
   const sitemap = read('src/pages/sitemap.xml.ts');
   for (const href of ['/hos/', '/lab/', '/before-you-buy/check-an-online-shop/']) assert.ok(sitemap.includes('"' + href + '"'));
   assert.match(read('src/pages/before-you-buy/check-an-online-shop.astro'), /not a tested assessment of any named retailer/);
@@ -37,4 +38,30 @@ test('relaunch styles are responsive and support reduced motion', () => {
   assert.match(css, /@media\(max-width:520px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(read('src/layouts/WireLayout.astro'), /href="\/relaunch.css"/);
+});
+
+
+test('HOS public social artwork is route-specific and the introduction is self-hosted', () => {
+  const brand = read('src/config/public-brand.ts'), layout = read('src/layouts/WireLayout.astro'), home = read('src/pages/index.astro');
+  for (const asset of ['mythadis-social-card.png','brand/hos-social.png','brand/wire-social.png','brand/before-you-buy-social.png']) {
+    assert.ok(brand.includes('/' + asset));
+    const binary = readFileSync('public/' + asset);
+    assert.equal(binary.readUInt32BE(16), 1200, asset);
+    assert.equal(binary.readUInt32BE(20), 630, asset);
+  }
+  assert.match(layout, /publicSocialCard\(canonicalPath\)/);
+  assert.match(home, /preload="none"/);
+  assert.match(home, /Read the video text/);
+  assert.ok(readFileSync('public/brand/mythadis-intro.mp4').length > 10000);
+});
+
+test('consumer guide registry includes four dated and source-linked educational entries', () => {
+  const source = read('src/data/consumer-guides.ts');
+  for (const slug of ['check-a-social-media-offer','connected-device-privacy','subscription-cost','repairability-and-support']) assert.ok(source.includes(slug));
+  assert.equal((source.match(/reviewed: "2027-01-01"/g) ?? []).length, 4);
+  const route = read('src/pages/before-you-buy/[guide].astro');
+  assert.match(route, /getStaticPaths/);
+  assert.match(route, /Sources and further reading/);
+  assert.match(route, /not a performed product or retailer test/);
+  assert.match(read('src/pages/sitemap.xml.ts'), /consumerGuides\.map/);
 });

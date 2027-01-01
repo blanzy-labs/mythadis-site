@@ -73,3 +73,19 @@
 @media(max-width:850px){.rl-hero,.rl-feature,.rl-split{grid-template-columns:1fr;min-height:0}.rl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-console{max-width:650px}.rl-h1{max-width:20ch;font-size:clamp(37px,7vw,65px)}.relaunch-nav{width:100%}}
 @media(max-width:520px){.rl-grid,.rl-grid2{grid-template-columns:1fr}.rl-h1{font-size:clamp(29px,8.5vw,44px)}.rl-hero{gap:26px}.rl-section{padding:27px 16px}.rl-console{padding:12px;border-width:3px;box-shadow:4px 5px 0 #9c8050}.rl-channel{padding:10px;min-height:75px}.rl-mission{grid-template-columns:1fr;gap:15px}.rl-mission img{width:80px;height:80px}.rl-btns{gap:8px}.rl-btn{width:100%;padding:12px}.relaunch-masthead{padding:15px 16px!important}.relaunch-nav{gap:5px 12px!important}.relaunch-nav a{font-size:14px;padding:6px 0}}
 @media(prefers-reduced-motion:reduce){.rl-btn{transition:none}.rl-btn:hover{transform:none}}
+
+/* HOS public identity; core palette inherits the approved mission-control tokens. */
+:root{--rl-paper:var(--paper);--rl-ink:var(--ink);--rl-red:var(--red);--rl-teal:var(--teal);--rl-gold:var(--mustard);--rl-red-text:#952c20}
+.relaunch-masthead .wordmark{display:inline-flex;align-items:center;gap:10px;font-size:clamp(25px,3.35vw,47px);max-width:100%}
+.relaunch-masthead .brand-mark{width:42px;height:42px;object-fit:contain;flex:0 0 auto;transform:skewX(5deg)}
+.relaunch-nav a[aria-current=page],.relaunch-nav a:hover{color:var(--rl-red-text)}
+.relaunch-nav a:focus-visible,.relaunch-masthead .wordmark:focus-visible,.wire-footer a:focus-visible{outline:3px solid var(--rl-red-text);outline-offset:3px}
+.relaunch-nav a{min-height:44px;display:inline-flex;align-items:center}
+.rl .rl-card-end{font-weight:800}
+.rl-guide-list{align-items:stretch}
+.rl-guide-list .rl-card a{margin-top:auto}
+.rl-article .rl-sources{font-size:.95rem;overflow-wrap:anywhere}
+.rl-article .rl-sources li{margin:8px 0}
+.rl-film{width:100%;max-width:900px;aspect-ratio:16/9;display:block;background:var(--rl-ink);border:3px solid var(--rl-ink)}
+.rl-guide-date{font-size:.85rem;font-weight:700}
+@media(max-width:520px){.relaunch-masthead .brand-mark{width:34px;height:34px}.relaunch-masthead .wordmark{gap:7px}.relaunch-nav{gap:2px 12px!important}.rl-monitor strong{overflow-wrap:anywhere}.rl-article h1.rl-h1{font-size:clamp(27px,8.5vw,44px)}}

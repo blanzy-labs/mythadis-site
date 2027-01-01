@@ -1,0 +1,24 @@
+name: Public brand responsive checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-layout:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Browser-test actual static output at 1440, 820, 390 and 320 px
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/check-public-layout.mjs

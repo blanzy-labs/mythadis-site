@@ -43,7 +43,7 @@ test('relaunch styles are responsive and support reduced motion', () => {
 
 test('HOS public social artwork is route-specific and the introduction is self-hosted', () => {
   const brand = read('src/config/public-brand.ts'), layout = read('src/layouts/WireLayout.astro'), home = read('src/pages/index.astro');
-  for (const asset of ['mythadis-social-card.png','brand/hos-social.png','brand/wire-social.png','brand/before-you-buy-social.png']) {
+  for (const asset of ['brand/mythadis-2027-social.png','brand/mythadis-one-social.png','brand/nexus-social.png','brand/nexus-before-you-buy-social.png']) {
     assert.ok(brand.includes('/' + asset));
     const binary = readFileSync('public/' + asset);
     assert.equal(binary.readUInt32BE(16), 1200, asset);
@@ -52,7 +52,7 @@ test('HOS public social artwork is route-specific and the introduction is self-h
   assert.match(layout, /publicSocialCard\(canonicalPath\)/);
   assert.match(home, /preload="none"/);
   assert.match(home, /Read the video text/);
-  assert.ok(readFileSync('public/brand/mythadis-intro.mp4').length > 10000);
+  assert.ok(readFileSync('public/brand/mythadis-2027-intro.mp4').length > 10000);
 });
 
 test('consumer guide registry includes four dated and source-linked educational entries', () => {
@@ -73,4 +73,26 @@ test('founder outcome mantra guides public HOS messaging without promising deliv
   assert.match(hos, /Illustrative scenarios · Not available features/);
   assert.match(home, /not yet available to purchase/);
   assert.match(hos, /No product launch date, price, pre-order or guaranteed capability/);
+});
+
+
+test('founder-approved brand architecture retains legacy routes and distinguishes research from published Nexus', () => {
+  const b = read('src/config/public-brand.ts'), home = read('src/pages/index.astro'), hos = read('src/pages/hos.astro'), nexus = read('src/pages/wire/index.astro'), layout = read('src/layouts/WireLayout.astro');
+  for (const name of ['Mythadis One', 'Mythadis Pro', 'Mythadis Home', 'Auxilium', 'Nexus']) assert.ok(b.includes(name), name);
+  assert.match(home, /A HOME THAT <span class="rl-accent">LOOKS AFTER YOU\./);
+  assert.match(home, /how much better off a household is because it owns one\./);
+  assert.match(hos, /planned independent engineering assurance and lifecycle support project/);
+  assert.match(nexus, /Nexus was formerly The Wire/);
+  assert.match(layout, /href: "\/wire\/", label: "NEXUS"/);
+  assert.match(hos, /No product launch date, price, pre-order or guaranteed capability/);
+  assert.match(read('public/labs/ground-control/index.html'), /HISTORICAL PROJECT/);
+});
+
+test('legacy Wire videos are archival only while Nexus editions are planned', () => {
+  const listing = read('src/pages/wire/index.astro'), detail = read('src/pages/wire/[slug].astro'), card = read('src/components/wire/IncidentCard.astro');
+  assert.match(listing, /recreating the video briefings under the Nexus identity/);
+  assert.doesNotMatch(listing, /href=\{featured\.rumbleUrl\}/);
+  assert.match(detail, /WATCH ORIGINAL WIRE RECORDING \(ARCHIVE\)/);
+  assert.match(detail, /NEXUS VIDEO BRIEFING/);
+  assert.doesNotMatch(card, /href=\{videoUrl/);
 });

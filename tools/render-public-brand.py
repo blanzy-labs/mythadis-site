@@ -58,20 +58,20 @@ def card(path,category,lines,sub,screen,screen_label,*,w=1200,h=630,accent=red,f
  d.text((w-47,h-44),foot,font=f('mono',12),fill=paper,anchor='rm')
  # palette keeps distribution small and crisp; raster PNG is compatible with social crawlers.
  im.quantize(colors=160,method=Image.Quantize.MEDIANCUT).save(path,optimize=True)
-card(P/'mythadis-social-card.png','HOUSEHOLD INTELLIGENCE',['YOUR HOME','SHOULD UNDERSTAND','YOUR WORLD.'],'Building the Home Operating System.','HOS','RESEARCH & DEVELOPMENT',side='HOME OPERATING SYSTEM',screen2='Observe. Understand. Assist.')
-card(B/'hos-social.png','HOME OPERATING SYSTEM',['A HOME THAT','UNDERSTANDS.'],'A vision for a more aware, more useful home.','HOS','RESEARCH & DEVELOPMENT',side='HOS',screen2='Observe. Understand. Assist.')
-card(B/'wire-social.png','THE WIRE',['KNOW MORE.','MAKE BETTER','DECISIONS.'],'Consumer technology, news and practical guidance.','THE WIRE','NEWSROOM',side='PUBLIC EDITORIAL')
-card(B/'before-you-buy-social.png','BEFORE YOU BUY',['KNOW','BEFORE','YOU BUY.'],'Retailer. Product. Privacy. Support.','KNOW FIRST','CONSUMER DESK',side='THE WIRE')
-# Reusable 16:9 title cards for silent video and future Wire productions.
-card(B/'wire-intro.png','THE WIRE',['KNOW MORE.','MAKE BETTER','DECISIONS.'],'News and practical guidance from Mythadis Labs.','THE WIRE','NEWSROOM',side='PUBLIC EDITORIAL',w=1280,h=720)
-card(B/'wire-outro.png','MYTHADIS LABS',['KEEP','EXPLORING.'],'Read the sources. Explore our household intelligence work.','THE WIRE','MYTHADIS.COM/WIRE',side='KNOW MORE',w=1280,h=720)
-card(B/'introduction-01.png','HOUSEHOLD INTELLIGENCE',['YOUR HOME','SHOULD UNDERSTAND','YOUR WORLD.'],'We are building a Home Operating System.','HOS','RESEARCH & DEVELOPMENT',side='MYTHADIS LABS',w=1280,h=720)
-card(B/'introduction-02.png','HOS',['OBSERVE.','UNDERSTAND.','ASSIST.'],'Our vision: more awareness and better decisions.','HOS','PLANNED CAPABILITIES',side='HOME OPERATING SYSTEM',w=1280,h=720)
-card(B/'introduction-03.png','BEFORE YOU BUY',['KNOW','BEFORE','YOU BUY.'],'Practical shopping guides available to read today.','KNOW FIRST','THE WIRE / CONSUMER DESK',side='CONSUMER INTELLIGENCE',w=1280,h=720)
-card(B/'introduction-04.png','THE LAB',['BUILD.','TEST.','LEARN.'],'Follow the research. We prove what we claim.','THE LAB','HOS RESEARCH',side='ENGINEERING JOURNAL',w=1280,h=720)
+# Current relaunch assets; historical artwork and recordings retain their existing filenames.
+card(B/'mythadis-2027-social.png','HOUSEHOLD INTELLIGENCE',['A HOME THAT','LOOKS AFTER','YOU.'],'Mythadis One, powered by HOS.','HOS','RESEARCH & DEVELOPMENT',side='MYTHADIS ONE',screen2='Observe. Understand. Assist.')
+card(B/'mythadis-one-social.png','MYTHADIS ONE',['A HOME THAT','LOOKS AFTER','YOU.'],'Powered by the Home Operating System.','HOS','RESEARCH & DEVELOPMENT',side='MYTHADIS ONE')
+card(B/'nexus-social.png','NEXUS',['KNOW MORE.','MAKE BETTER','DECISIONS.'],'Consumer technology, news and practical guidance.','NEXUS','NEWSROOM',side='PUBLIC EDITORIAL')
+card(B/'nexus-before-you-buy-social.png','BEFORE YOU BUY',['KNOW','BEFORE','YOU BUY.'],'Retailer. Product. Privacy. Support.','KNOW FIRST','CONSUMER DESK',side='NEXUS')
+card(B/'nexus-intro.png','NEXUS',['KNOW MORE.','MAKE BETTER','DECISIONS.'],'News and practical guidance from Mythadis Labs.','NEXUS','NEWSROOM',side='PUBLIC EDITORIAL',w=1280,h=720)
+card(B/'nexus-outro.png','MYTHADIS LABS',['KEEP','EXPLORING.'],'Read the sources. Explore our household intelligence work.','NEXUS','MYTHADIS.COM/WIRE',side='KNOW MORE',w=1280,h=720)
+card(B/'relaunch-intro-01.png','HOUSEHOLD INTELLIGENCE',['A HOME THAT','LOOKS AFTER','YOU.'],'Mythadis One, powered by HOS.','HOS','RESEARCH & DEVELOPMENT',side='MYTHADIS ONE',w=1280,h=720)
+card(B/'relaunch-intro-02.png','HOS',['OBSERVE.','UNDERSTAND.','ASSIST.'],'A vision for more awareness and better decisions.','HOS','PLANNED CAPABILITIES',side='HOME OPERATING SYSTEM',w=1280,h=720)
+card(B/'relaunch-intro-03.png','NEXUS',['KNOW MORE.','MAKE BETTER','DECISIONS.'],'Practical consumer guidance available today.','NEXUS','CONSUMER INTELLIGENCE',side='NEXUS',w=1280,h=720)
+card(B/'relaunch-intro-04.png','THE LAB',['BUILD.','TEST.','LEARN.'],'Follow the research. We prove what we claim.','THE LAB','HOS RESEARCH',side='ENGINEERING JOURNAL',w=1280,h=720)
 # A silent accessible text-led 20-second brand introduction. No third-party footage or music.
 inputs=[]
-for name in ['introduction-01','introduction-02','introduction-03','introduction-04']:
+for name in ['relaunch-intro-01','relaunch-intro-02','relaunch-intro-03','relaunch-intro-04']:
  inputs+=['-loop','1','-t','5','-i',str(B/(name+'.png'))]
 filters=';'.join(f'[{i}:v]format=yuv420p,fps=24,fade=t=in:st=0:d=0.25,fade=t=out:st=4.75:d=0.25[v{i}]' for i in range(4))+';[v0][v1][v2][v3]concat=n=4:v=1:a=0[v]'
-subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*inputs,'-filter_complex_threads','1','-filter_complex',filters,'-map','[v]','-c:v','libx264','-preset','fast','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(B/'mythadis-intro.mp4')],check=True)
+subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*inputs,'-filter_complex_threads','1','-filter_complex',filters,'-map','[v]','-c:v','libx264','-preset','fast','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(B/'mythadis-2027-intro.mp4')],check=True)

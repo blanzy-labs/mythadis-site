@@ -18,8 +18,8 @@ const socialCard = publicSocialCard(canonicalPath);
 const socialImage = new URL(socialCard.path, "https://www.mythadis.com").href;
 const nav = [
   { href: "/", label: "HOME" },
-  { href: "/hos/", label: "HOS" },
-  { href: "/wire/", label: "THE WIRE" },
+  { href: "/hos/", label: "MYTHADIS ONE" },
+  { href: "/wire/", label: "NEXUS" },
   { href: "/before-you-buy/", label: "BEFORE YOU BUY" },
   { href: "/lab/", label: "THE LAB" },
   { href: "/about/", label: "ABOUT" },
@@ -88,7 +88,7 @@ const structuredData = incident ? JSON.stringify({
     <main id="main"><slot /></main>
     <footer class="site-footer wire-footer">
       <span>© {publicBrand.masthead} · {publicBrand.company}</span>
-      <nav aria-label="Footer links" class="wire-footer__links"><a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/wire/">THE WIRE</a></nav>
+      <nav aria-label="Footer links" class="wire-footer__links"><a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL &amp; CORRECTIONS</a><a href="/wire/">NEXUS</a></nav>
     </footer>
   </div>
 </body>

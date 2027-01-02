@@ -65,3 +65,12 @@ test('consumer guide registry includes four dated and source-linked educational 
   assert.match(route, /not a performed product or retailer test/);
   assert.match(read('src/pages/sitemap.xml.ts'), /consumerGuides\.map/);
 });
+
+test('founder outcome mantra guides public HOS messaging without promising delivered savings', () => {
+  const home = read('src/pages/index.astro'), hos = read('src/pages/hos.astro'), about = read('src/pages/about.astro');
+  for (const page of [home, about]) assert.match(page, /how much better off a household is because it owns one\./);
+  assert.match(hos, /assess what is achievable, propose a plan, seek your approval, carry out supported changes and measure the results/);
+  assert.match(hos, /Illustrative scenarios · Not available features/);
+  assert.match(home, /not yet available to purchase/);
+  assert.match(hos, /No product launch date, price, pre-order or guaranteed capability/);
+});

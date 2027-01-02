@@ -42,3 +42,6 @@ Use one message hierarchy: category **Household intelligence**; emotional promis
 
 ## Decision and handoff
 Only the requested homepage label has been changed. Remaining recommendations are proposals for the next scoped iteration/founder approval; no production merge, ad spend, new tracking, form, or product availability change. Keep the existing branch and CI gates. Prioritise social-card replacement, consumer-oriented HOS and About copy changes, a short fresh Wire/Before You Buy content batch, and mobile verification before releasing the ads.
+
+## Founder decision — 2 January 2027
+The HOS measure of success is now **how much better off a household is because it owns one.** This is the outcome-led product mantra, complementing the existing emotional promise and privacy commitment. Public Home, HOS and About copy should connect this principle to saving money, avoiding waste, protecting what matters and simplifying daily life. These remain research aims; do not make specific savings guarantees, product-availability claims or imply that proposed objectives are delivered functionality. Preserve all ten commitments and existing visual identity. Release and production approval gates remain unchanged.

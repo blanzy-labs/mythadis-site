@@ -4,13 +4,13 @@ import WireTV from "../components/wire/WireTV.astro";
 import { wireIncidents } from "../data/wire";
 const featured = [...wireIncidents].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
 ---
-<WireLayout title="Engineering the Intelligent Home" description="Mythadis Labs is developing HOS, a home operating system designed to understand, protect and adapt to the household. Explore our research and consumer reporting." canonicalPath="/">
+<WireLayout title="Engineering the Intelligent Home" description="Mythadis Labs is developing HOS to help households save money, protect what matters and make everyday life easier. Explore our research and consumer reporting." canonicalPath="/">
   <div class="rl">
     <section class="rl-section rl-hero" aria-labelledby="home-title">
       <div class="rl-hero__copy">
         <p class="rl-eyebrow rl-kicker">Household intelligence</p>
         <h1 class="rl-h1" id="home-title">YOUR HOME SHOULD <span class="rl-accent">UNDERSTAND</span> YOUR WORLD.</h1>
-        <p class="rl-lede">We are building HOS, a home operating system designed to make the place you live more aware, more secure and more useful — without making you a technology expert.</p>
+        <p class="rl-lede">We are building HOS, a home operating system designed to help you save money, protect your household and make everyday life easier. Our measure of success: <strong>how much better off a household is because it owns one.</strong></p>
         <div class="rl-btns"><a class="rl-btn rl-btn--gold" href="/hos/">Discover HOS <span aria-hidden="true">→</span></a><a class="rl-btn rl-btn--line" href="/wire/">Explore The Wire</a></div>
         <p style="font-size:.85rem;margin-top:20px">HOS is in research and development. It is not yet available to purchase.</p>
       </div>
@@ -34,7 +34,7 @@ const featured = [...wireIncidents].sort((a, b) => b.publishedAt.localeCompare(a
       <div class="rl-grid">
         <article class="rl-card"><h3>Understand the home.</h3><p>Imagine knowing when conditions in a room change, what is in your home, and which details deserve your attention.</p></article>
         <article class="rl-card"><h3>Protect quietly.</h3><p>Imagine noticing an unfamiliar device or unusual activity without needing to spend your evenings managing security.</p></article>
-        <article class="rl-card"><h3>Make informed decisions.</h3><p>Imagine having useful context about a retailer or product before you pay, and knowing what to consider over its lifetime.</p></article>
+        <article class="rl-card"><h3>Make your money go further.</h3><p>Imagine finding ways to reduce household bills and avoid waste, and having useful context about a retailer or product before you pay.</p></article>
       </div><div class="rl-btns"><a href="/hos/" class="rl-btn">See the HOS vision →</a><a href="/lab/" class="rl-btn rl-btn--line">Follow the engineering</a></div>
     </section>
     <div class="rl-rule" aria-hidden="true"></div>

@@ -34,12 +34,11 @@ const { incident } = Astro.props;
           <div><dt>MYTHADIS PUBLISHED</dt><dd><time datetime={incident.publishedAt}>{new Date(incident.publishedAt + "T00:00:00Z").toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></dd></div>
         </dl>
       </div>
-      <div class="wire-detail__video" aria-label="Video briefing">
+      <div class="wire-detail__video" aria-label="Nexus video briefing status">
         <WireTV label={incident.tvLabel} strap={"WIRE FILE " + incident.number} />
-        {incident.rumbleUrl
-          ? <a class="wire-video-link" href={incident.rumbleUrl} target="_blank" rel="noopener noreferrer">WATCH THE VIDEO ON RUMBLE ↗</a>
-          : <p class="wire-video-wait">VIDEO BRIEFING<br /><strong>COMING SOON</strong><small>The Rumble link will appear here after upload.</small></p>}
-        {incident.xUrl && <a class="wire-x-link" href={incident.xUrl} target="_blank" rel="noopener noreferrer">VIEW ON X ↗</a>}
+        <p class="wire-video-wait">NEXUS VIDEO BRIEFING<br /><strong>PLANNED</strong><small>{incident.rumbleUrl ? "The original Wire recording is being replaced with a new Nexus edition." : "A Nexus video briefing is planned."}</small></p>
+        {incident.rumbleUrl && <a class="wire-video-link" href={incident.rumbleUrl} target="_blank" rel="noopener noreferrer">WATCH ORIGINAL WIRE RECORDING (ARCHIVE) ↗</a>}
+        {incident.xUrl && <a class="wire-x-link" href={incident.xUrl} target="_blank" rel="noopener noreferrer">ORIGINAL WIRE POST ON X (ARCHIVE) ↗</a>}
       </div>
     </div>
     <div class="wire-detail__content">
@@ -69,7 +68,7 @@ const { incident } = Astro.props;
         <ol>{incident.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ol>
         <div class="wire-detail__sources-note"><strong>OUR STANDARD</strong><p>Facts are based on the cited disclosures and reports. Mitigation and household-impact sections are AI-assisted commentary, not confirmed findings about the affected organisation or a guarantee of any product capability.</p></div>
         <p class="wire-corrections-cta"><a href="/wire/editorial/">EDITORIAL STANDARDS / REQUEST A CORRECTION ↗</a></p>
-        <a class="wire-btn" href="/wire/">BACK TO THE WIRE <span aria-hidden="true">↗</span></a>
+        <a class="wire-btn" href="/wire/">BACK TO NEXUS <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
   </article>

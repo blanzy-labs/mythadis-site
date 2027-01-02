@@ -1,0 +1,16 @@
+---
+import { consumerGuides } from "../../data/consumer-guides";
+const { limit } = Astro.props as { limit?: number };
+const original = { slug: "check-an-online-shop", title: "Five checks before buying from an unfamiliar online shop", short: "A practical checklist for looking at a seller, a deal and the evidence before checking out.", category: "Retailers & shopping" };
+const guides = [original, ...consumerGuides].slice(0, limit);
+---
+<div class="rl-grid2 rl-guide-list">
+{guides.map((guide, index) => (
+  <article class:list={["rl-card", index === 0 && "rl-card--gold"]}>
+    <p class="rl-eyebrow">{guide.category}</p>
+    <h3>{guide.title}</h3>
+    <p>{guide.short}</p>
+    <a class="rl-card-end" href={`/before-you-buy/${guide.slug}/`}>Read the guide <span aria-hidden="true">→</span></a>
+  </article>
+))}
+</div>

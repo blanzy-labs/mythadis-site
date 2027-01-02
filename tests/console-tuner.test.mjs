@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const read = path => readFileSync(path, 'utf8');
 const channelLinks = ['/before-you-buy/', '/labs/hdf/', '/labs/ground-control/', '/wire/'];
 
-test('both homepage consoles have exactly one interactive middle knob with a channel readout', () => {
-  for (const path of ['src/pages/index.astro', 'public/labs/index.html']) {
+test('legacy console retains its accessible channel tuner and readout', () => {
+  for (const path of ['public/labs/index.html']) {
     const source = read(path);
     assert.match(source, /<i class="knob" aria-hidden="true"><\/i>\s*<button class="knob console-tuner"/);
     assert.match(source, /class="knob console-tuner" type="button" aria-label="Tune to next channel" aria-describedby="console-tuner-status"/);

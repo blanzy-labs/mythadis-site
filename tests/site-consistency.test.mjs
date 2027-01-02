@@ -4,29 +4,28 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(path, 'utf8');
 
-test('core public navigation and footer disclose the same destinations', () => {
-  const pages = ['src/pages/index.astro', 'public/labs/index.html', 'public/labs/hdf/index.html', 'public/labs/ground-control/index.html', 'src/layouts/WireLayout.astro'];
-  for (const path of pages) {
-    const source = read(path);
-    for (const target of ['/before-you-buy/', '/wire/', '/about/']) {
-      assert.ok(source.includes('href="' + target + '"'), path + ' missing ' + target);
-    }
-    assert.match(source, /href="\/privacy\/"/, path + ' missing privacy footer');
-    assert.doesNotMatch(source, /© MYTHADIS LABS · IN DEVELOPMENT · SECURITY 1st CODING/);
+test('core navigation uses shared HOS-first destinations and legacy pages retain privacy links', () => {
+  const layout = read('src/layouts/WireLayout.astro');
+  const pages = ['public/labs/index.html', 'public/labs/hdf/index.html', 'public/labs/ground-control/index.html', 'src/components/final-frontier/Header.astro'];
+  for (const target of ['/hos/', '/before-you-buy/', '/wire/', '/lab/', '/about/']) {
+    assert.ok(layout.includes('href: "' + target + '"'), 'shared navigation missing ' + target);
+    for (const path of pages) assert.ok(read(path).includes('href="' + target + '"'), path + ' missing ' + target);
   }
-  const archive = read('src/components/final-frontier/Header.astro');
-  assert.match(archive, /href="\/labs\/hdf\/"/);
-  assert.match(archive, /href="\/labs\/ground-control\/"/);
-  assert.doesNotMatch(archive, /\/#productions/);
+  assert.match(layout, /href="\/privacy\/"/);
+  for (const path of pages.slice(0, 3)) {
+    assert.match(read(path), /href="\/privacy\/"/);
+    assert.doesNotMatch(read(path).match(/<nav[^>]*aria-label="Main navigation">[\s\S]*?<\/nav>/)?.[0] ?? '', /href="[^"]*labs\/(hdf|ground-control)/);
+  }
 });
 
 test('public homepage metadata and mission agree with About', () => {
   const homepage = read('src/pages/index.astro');
   const about = read('src/pages/about.astro');
-  assert.doesNotMatch(homepage, /<title>Security 1st Coding/);
+  assert.match(homepage, /Engineering the Intelligent Home/);
   assert.match(homepage, /YOUR HOME\. YOUR PRIVACY\. OUR RESPONSIBILITY\./);
-  assert.match(homepage, /href="\/about\/#engineering"/);
-  assert.match(homepage, /LATEST PUBLISHED WIRE FILE/);
+  assert.match(homepage, /href="\/hos\/"/);
+  assert.match(homepage, /wireIncidents.*sort/);
+  assert.match(homepage, /featured\.slug/);
   assert.match(about, /id="engineering"/);
   assert.match(about, /id="commitments"/);
 });

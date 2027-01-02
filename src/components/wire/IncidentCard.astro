@@ -7,11 +7,8 @@ const videoUrl = incident.rumbleUrl;
 const href = '/wire/' + incident.slug + '/';
 ---
 <article class="wire-card">
-  <a class="wire-card__image" href={videoUrl ?? href}
-    target={videoUrl ? "_blank" : undefined}
-    rel={videoUrl ? "noopener noreferrer" : undefined}
-    aria-label={videoUrl ? 'Watch on Rumble: ' + incident.title + ' (opens in a new tab)' : 'Read the case file: ' + incident.title}>
-    <WireTV label={incident.tvLabel} strap={videoUrl ? "▶ WATCH ON RUMBLE" : "FILE " + incident.number} />
+  <a class="wire-card__image" href={href} aria-label={'Read the case file: ' + incident.title}>
+    <WireTV label={incident.tvLabel} strap={"FILE " + incident.number} />
   </a>
   <div class="wire-card__body">
     <div class="wire-card__topline">
@@ -23,7 +20,7 @@ const href = '/wire/' + incident.slug + '/';
     <p class="wire-card__summary">{incident.summary}</p>
     <div class="wire-card__bottom">
       <a class="wire-btn" href={href}>READ CASE FILE <span aria-hidden="true">↗</span></a>
-      {!videoUrl && <span class="wire-card__video wire-card__video--pending">VIDEO COMING SOON</span>}
+      <span class="wire-card__video wire-card__video--pending">{videoUrl ? "NEXUS VIDEO TO BE REMADE" : "NEXUS VIDEO PLANNED"}</span>
     </div>
   </div>
 </article>

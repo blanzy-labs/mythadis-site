@@ -1,92 +1,54 @@
 ---
+import WireLayout from "../layouts/WireLayout.astro";
 import WireTV from "../components/wire/WireTV.astro";
 import { wireIncidents } from "../data/wire";
-
-const featuredWire = [...wireIncidents].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+const featured = [...wireIncidents].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mythadis Labs | Your Home. Your Privacy. Our Responsibility.</title>
-  <meta name="description" content="Mythadis Labs: defensive security research, Before You Buy, Home Defense Force, Ground Control and The Wire. Products remain in development.">
-  <link rel="canonical" href="https://www.mythadis.com/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=96cecb0c">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mythadis Labs">
-  <meta property="og:title" content="MYTHADIS LABS — Your Home. Your Privacy. Our Responsibility.">
-  <meta property="og:description" content="Home Defense Force, Ground Control and The Wire: security software and cyber incident reporting.">
-  <meta property="og:url" content="https://www.mythadis.com/">
-  <meta property="og:image" content="https://www.mythadis.com/mythadis-social-card.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.mythadis.com/mythadis-social-card.png">
-  <link rel="stylesheet" href="/labs/labs.css?v=wire-green-crt-20261220">
-  <link rel="stylesheet" href="/wire/wire.css">
-  <link rel="stylesheet" href="/wire/completion.css">
-  <script src="/labs/console-switches.js" defer></script>
-  <script src="/labs/console-tuner.js" defer></script>
-</head>
-<body>
-  <div class="site">
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="masthead"><a class="wordmark" href="/" aria-label="Mythadis Labs home">MYTHADIS LABS</a><div class="stripes" aria-hidden="true"><span></span><span></span></div><nav class="nav" aria-label="Main navigation"><a href="/" aria-current="page">HOME</a><span class="sep" aria-hidden="true">/</span><a href="/before-you-buy/">BEFORE YOU BUY</a><span class="sep" aria-hidden="true">/</span><a href="/labs/hdf/">HDF</a><span class="sep" aria-hidden="true">/</span><a href="/labs/ground-control/">GROUND CONTROL</a><span class="sep" aria-hidden="true">/</span><a href="/wire/">THE WIRE</a><span class="sep" aria-hidden="true">/</span><a href="/about/">ABOUT</a></nav></header>
-    <main id="main"><section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy hero-copy--mission">
-    <h1 class="hero-sub hero-sub--commitment hero-sub--primary" id="hero-title">YOUR HOME. YOUR PRIVACY. OUR RESPONSIBILITY.</h1>
-    <span class="sticker">IN DEVELOPMENT</span>
-    <a class="cta" href="#mission-console"><span>EXPLORE THE SYSTEM</span><span class="arrow" aria-hidden="true">▶</span></a>
-  </div><div class="console-stage" id="mission-console"><div class="mission-console mission-console--labs" role="group" aria-label="Interactive Mythadis mission-control screens: Before You Buy, Home Defense Force, Ground Control and The Wire."><div class="console-shell"><div class="console-screenbank"><div class="console-screenrow top-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/before-you-buy/" aria-label="Explore Before You Buy"><strong class="crt-title crt-title--before-you-buy">BEFORE<br>YOU BUY</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/wire/" aria-label="Explore The Wire"><strong class="crt-title crt-title--wire">THE<br>WIRE</strong></a></div></div><div class="console-screenrow bottom-row"><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/hdf/" aria-label="Explore Home Defense Force"><strong class="crt-title">HDF</strong></a></div><div class="crt"><a class="crt-glass crt-screen-link" href="/labs/ground-control/" aria-label="Explore Ground Control"><strong class="crt-title">GROUND<br>CONTROL</strong></a></div></div></div><div class="controls" role="group" aria-label="Mission-control light switches and channel tuner">
-  <div class="lamp-cluster" aria-hidden="true">
-    <i class="amber-lamp console-lamp" data-light="green" data-lit="false"></i>
-    <i class="amber-lamp console-lamp" data-light="amber" data-lit="false"></i>
-    <i class="amber-lamp console-lamp" data-light="red" data-lit="false"></i>
+<WireLayout title="Engineering the Intelligent Home" description="Mythadis Labs is developing Mythadis One, powered by HOS, to help households save money, protect what matters and make everyday life easier. Explore Nexus and our research." canonicalPath="/">
+  <div class="rl">
+    <section class="rl-section rl-hero" aria-labelledby="home-title">
+      <div class="rl-hero__copy">
+        <p class="rl-eyebrow rl-kicker">Household intelligence</p>
+        <h1 class="rl-h1" id="home-title">A HOME THAT <span class="rl-accent">LOOKS AFTER YOU.</span></h1>
+        <p class="rl-lede">We are building Mythadis One, a household appliance powered by our Home Operating System (HOS), designed to help you save money, protect your household and make everyday life easier. Our measure of success: <strong>how much better off a household is because it owns one.</strong></p>
+        <div class="rl-btns"><a class="rl-btn rl-btn--gold" href="/hos/">Discover Mythadis One <span aria-hidden="true">→</span></a><a class="rl-btn rl-btn--line" href="/wire/">Explore Nexus</a></div>
+        <p style="font-size:.85rem;margin-top:20px">Mythadis One and HOS are in research and development. The appliance is not yet available to purchase.</p>
+      </div>
+      <div class="rl-console" id="mission-console" aria-label="Illustrated mission-control navigation">
+        <div class="rl-console__head"><span>MYTHADIS / HOUSEHOLD SYSTEMS</span><img src="/labs/mythadis-mission.webp" width="50" height="50" alt="Mythadis mission insignia" /></div>
+        <a href="/hos/" class="rl-monitor"><small>MYTHADIS ONE · HOME OPERATING SYSTEM</small><strong>HOS</strong><p>Observe. Understand. Assist.</p></a>
+        <div class="rl-console__links">
+          <a class="rl-channel" href="/before-you-buy/"><small>CONSUMER INTELLIGENCE</small><strong>Before You Buy →</strong></a>
+          <a class="rl-channel" href="/wire/"><small>NEWS &amp; INVESTIGATIONS</small><strong>Nexus →</strong></a>
+          <a class="rl-channel" href="/lab/"><small>ENGINEERING JOURNAL</small><strong>The Lab →</strong></a>
+          <a class="rl-channel" href="/about/"><small>OUR COMMITMENTS</small><strong>About us →</strong></a>
+        </div>
+        <div class="rl-console__foot"><span>Concept artwork · not live data</span><span class="rl-status-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      </div>
+    </section>
+    <section class="rl-section rl-mission" aria-labelledby="mission-heading">
+      <img src="/labs/mythadis-mission.webp" width="110" height="110" alt="" loading="lazy" />
+      <div><h2 class="rl-h2" id="mission-heading">YOUR HOME. YOUR PRIVACY. OUR RESPONSIBILITY.</h2><p>Technology should give people more understanding and control of their home, not take it away. <a class="rl-textlink" href="/about/#mission">Our mission →</a></p></div>
+    </section>
+    <section class="rl-section" aria-labelledby="intelligence-heading"><p class="rl-eyebrow">Mythadis One · Powered by HOS</p><h2 class="rl-h2" id="intelligence-heading">FROM CONNECTED TO <span class="rl-accent">INTELLIGENT.</span></h2>
+      <div class="rl-grid">
+        <article class="rl-card"><h3>Understand the home.</h3><p>Imagine knowing when conditions in a room change, what is in your home, and which details deserve your attention.</p></article>
+        <article class="rl-card"><h3>Protect quietly.</h3><p>Imagine noticing an unfamiliar device or unusual activity without needing to spend your evenings managing security.</p></article>
+        <article class="rl-card"><h3>Make your money go further.</h3><p>Imagine finding ways to reduce household bills and avoid waste, and having useful context about a retailer or product before you pay.</p></article>
+      </div><div class="rl-btns"><a href="/hos/" class="rl-btn">See the Mythadis One vision →</a><a href="/lab/" class="rl-btn rl-btn--line">Follow the engineering</a></div>
+    </section>
+    <div class="rl-rule" aria-hidden="true"></div>
+    <section class="rl-section" aria-labelledby="wire-heading"><p class="rl-eyebrow">Mythadis newsroom</p><h2 class="rl-h2" id="wire-heading">NEXUS. <span class="rl-accent">KNOW MORE.</span></h2><p class="rl-lede">Consumer technology, purchasing decisions and cyber threats — explained with evidence, uncertainty and practical household context.</p>
+      <div class="rl-grid2">
+        <article class="rl-card rl-card--gold"><p class="rl-eyebrow">Before You Buy</p><h3>Know more before you buy.</h3><p>Five practical guides to online shops, social media offers, connected devices, subscriptions and repairability.</p><a class="rl-card-end rl-textlink" href="/before-you-buy/">Explore the consumer guides →</a></article>
+        {featured && <article class="rl-card rl-card--dark"><p class="rl-eyebrow">Latest published incident · <time datetime={featured.publishedAt}>{new Date(featured.publishedAt + "T00:00:00Z").toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p><WireTV label={featured.tvLabel} strap={"WIRE FILE " + featured.number} /><h3>{featured.title}</h3><p>{featured.summary}</p><a class="rl-card-end rl-textlink" href={`/wire/${featured.slug}/`}>Read the case file →</a></article>}
+      </div><div class="rl-btns"><a class="rl-btn" href="/wire/">Open the newsroom →</a></div>
+    </section>
+    <section class="rl-section rl-split" aria-labelledby="intro-title">
+      <div><p class="rl-eyebrow">Meet Mythadis · 20 seconds</p><h2 class="rl-h2" id="intro-title">OUR <span class="rl-accent">PURPOSE.</span></h2><p class="rl-lede">We are building Mythadis One and HOS, publishing consumer guidance through Nexus and testing our ideas in The Lab.</p>
+      <p>Silent, text-led introduction. Mythadis One and HOS are in research and development; the consumer guides are available today.</p></div>
+      <div><video class="rl-film" controls playsinline preload="none" poster="/brand/relaunch-intro-01.png" aria-label="Meet Mythadis, silent 20-second brand introduction"><source src="/brand/mythadis-2027-intro.mp4" type="video/mp4" />Your browser does not support video playback. <a href="/brand/mythadis-2027-intro.mp4">Open the introduction</a>.</video><details><summary>Read the video text</summary><p>A home that looks after you. Mythadis One, powered by HOS, is in research and development. Observe. Understand. Assist. A vision for more awareness and better decisions. Nexus: know more, make better decisions. Practical consumer guidance available today. Build. Test. Learn. Follow the research. We prove what we claim.</p></details></div>
+    </section>
+    <section class="rl-section rl-footer-note"><h2 class="rl-h2">PROGRESS, NOT PROMISES.</h2><p class="rl-lede">Follow the laboratory work as we move from engineering questions to measured results. We'll be clear about what is proven, what is planned and what is not yet known.</p><a class="rl-btn rl-btn--line" href="/lab/">Visit the Lab →</a></section>
   </div>
-  <div class="knob-cluster console-tuner-group" role="group" aria-label="Channel tuner">
-    <i class="knob" aria-hidden="true"></i>
-    <button class="knob console-tuner" type="button" aria-label="Tune to next channel" aria-describedby="console-tuner-status" title="Tune to next channel"></button>
-    <i class="knob" aria-hidden="true"></i>
-    <output id="console-tuner-status" class="console-tuner-status" aria-live="polite" aria-atomic="true">CH 01 · BEFORE YOU BUY</output>
-  </div>
-  <div class="switch-cluster">
-    <button class="toggle console-toggle" type="button" data-switch="green" aria-label="Green console lights" aria-pressed="false"></button>
-    <button class="toggle console-toggle" type="button" data-switch="amber" aria-label="Amber console lights" aria-pressed="false"></button>
-    <button class="toggle console-toggle" type="button" data-switch="red" aria-label="Red console lights" aria-pressed="false"></button>
-  </div>
-  <div class="lamp-cluster" aria-hidden="true">
-    <i class="amber-lamp console-lamp" data-light="green" data-lit="false"></i>
-    <i class="amber-lamp console-lamp" data-light="amber" data-lit="false"></i>
-    <i class="amber-lamp console-lamp" data-light="red" data-lit="false"></i>
-  </div>
-</div></div><div class="console-foot" aria-hidden="true"></div></div></div></section>
-<div class="promise-band promise-band--mission">
-  <img class="round-badge" src="/labs/mythadis-mission.webp" width="155" height="155" alt="">
-  <p><span class="mission-label">OUR MISSION</span> Build a cyber defence system capable of protecting a household against threats. <a class="mission-read-more" href="/about/#engineering">READ THE FULL MISSION ↗</a></p>
-</div>
-<div class="divider-stripes" aria-hidden="true"><span></span><span></span></div>
-<section class="home-wire" aria-labelledby="home-wire-heading">
-  <div class="home-wire__mast">
-    <p class="section-label">THE WIRE / CYBER INCIDENT DESK</p>
-    <h2 class="poster-heading" id="home-wire-heading">THE WIRE<span>CYBER NEWS FOR YOU</span></h2>
-    <p>Real attacks. Verified reporting. Practical defensive ideas and what they could mean for your home.</p>
-    <a class="home-wire__all" href="/wire/">OPEN THE NEWSROOM <span aria-hidden="true">↗</span></a>
-  </div>
-  {featuredWire && <article class="home-wire__featured">
-    <a class="home-wire__screen" href={`/wire/${featuredWire.slug}/`} aria-label={`Read incident report: ${featuredWire.title}`}>
-      <WireTV label={featuredWire.tvLabel} strap={`WIRE FILE ${featuredWire.number}`} />
-    </a>
-    <div class="home-wire__copy">
-      <p class="section-label">LATEST PUBLISHED WIRE FILE <span aria-hidden="true">/</span> <time datetime={featuredWire.publishedAt}>{new Date(featuredWire.publishedAt + "T00:00:00Z").toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>
-      <h3>{featuredWire.title}</h3>
-      <p>{featuredWire.summary}</p>
-      <a class="wire-btn" href={`/wire/${featuredWire.slug}/`}>READ THE CASE FILE <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>}
-</section>
-<div class="divider-stripes" aria-hidden="true"><span></span><span></span></div>
-<section class="principles" aria-label="Our principles"><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="green-lamp" aria-hidden="true"></span></div></div><div><h2>QUIET</h2><p>Most days, you won't hear from us. That's the point.</p></div></article><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="dial-face" aria-hidden="true"></span></div></div><div><h2>HONEST</h2><p>We'll tell you what we can see, and what we can't.</p></div></article><article class="principle"><div class="mini-screen" aria-hidden="true"><div class="mini-glass"><span class="door-face" aria-hidden="true"></span></div></div><div><h2>PRIVATE</h2><p>Device behaviour, never browsing history.</p></div></article></section>
-</main>
-    <footer class="site-footer site-footer--links"><span>© MYTHADIS LABS · MYTHADIS LIMITED, IRELAND · PRODUCTS IN DEVELOPMENT</span><nav class="footer-links" aria-label="Footer links"><a href="/about/">ABOUT</a><a href="/privacy/">PRIVACY</a><a href="/wire/editorial/">EDITORIAL</a></nav></footer>
-  </div>
-</body>
-</html>
+</WireLayout>
